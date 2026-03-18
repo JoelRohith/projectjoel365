@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Joel's 365-Day Master System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Rajdhani:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#07101f;--bg2:#0d1b2e;--bg3:#122240;
+  --gold:#f5a623;--gold2:#e8950f;--gold3:#ffd580;
+  --green:#10b981;--green2:#059669;
+  --red:#ef4444;--red2:#dc2626;
+  --blue:#3b82f6;--violet:#8b5cf6;--amber:#f59e0b;
+  --card:#0f1f35;--card2:#162840;
+  --bdr:rgba(245,166,35,0.15);
+  --txt:#e8eaf0;--mut:#8a9ab5;
+  --sw:268px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden;min-height:100vh}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--gold2);border-radius:3px}
+
+/* PARTICLES */
+#ptcl{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.pt{position:absolute;border-radius:50%;opacity:0;animation:fup linear infinite}
+@keyframes fup{0%{transform:translateY(100vh) scale(0);opacity:0}15%{opacity:.45}85%{opacity:.15}100%{transform:translateY(-5vh);opacity:0}}
+
+/* SIDEBAR */
+#sb{position:fixed;left:0;top:0;height:100vh;width:var(--sw);
+  background:linear-gradient(180deg,#061525 0%,#0b1e3a 60%,#061220 100%);
+  border-right:1px solid var(--bdr);z-index:200;display:flex;flex-direction:column;
+  transition:transform .32s cubic-bezier(.4,0,.2,1);overflow:hidden}
+#sb.hide{transform:translateX(calc(-1 * var(--sw)))}
+.sb-logo{padding:20px 18px 14px;border-bottom:1px solid var(--bdr);flex-shrink:0;cursor:pointer}
+.sb-logo h1{font-family:'Cinzel',serif;font-size:.95rem;color:var(--gold);letter-spacing:1.5px;line-height:1.4}
+.sb-logo p{font-size:.67rem;color:var(--mut);margin-top:3px;font-family:'Rajdhani'}
+.sb-nav{flex:1;overflow-y:auto;padding:6px 0}
+.sb-sec{padding:10px 16px 2px;font-size:.6rem;color:rgba(138,154,181,.45);font-family:'Rajdhani';
+  letter-spacing:2.5px;text-transform:uppercase;margin-top:4px}
+.sb-a{display:flex;align-items:center;gap:11px;padding:9px 16px;color:var(--mut);
+  font-family:'Rajdhani';font-size:.9rem;font-weight:600;transition:all .18s;
+  border-left:3px solid transparent;cursor:pointer;user-select:none;white-space:nowrap}
+.sb-a:hover{color:var(--txt);background:rgba(245,166,35,.06)}
+.sb-a.act{color:var(--gold);background:rgba(245,166,35,.11);border-left-color:var(--gold)}
+.sb-a .ic{width:18px;text-align:center;font-size:.88rem;flex-shrink:0}
+.sb-foot{padding:12px 16px;border-top:1px solid var(--bdr);font-size:.7rem;color:var(--mut);flex-shrink:0}
+.sb-foot b{color:var(--gold);font-family:'Rajdhani';font-size:.8rem}
+
+/* TOPBAR */
+#tb{position:fixed;top:0;left:var(--sw);right:0;height:50px;
+  background:rgba(7,16,31,.97);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--bdr);z-index:199;
+  display:flex;align-items:center;padding:0 18px;gap:12px;
+  transition:left .32s cubic-bezier(.4,0,.2,1)}
+#tb.full{left:0}
+.mbtn{background:none;border:none;color:var(--gold);font-size:1.1rem;cursor:pointer;
+  padding:5px 7px;border-radius:6px;transition:background .15s;flex-shrink:0}
+.mbtn:hover{background:rgba(245,166,35,.12)}
+#tb-ttl{font-family:'Cinzel',serif;font-size:.92rem;color:var(--gold3);font-weight:500;flex:1}
+.daybdg{background:linear-gradient(135deg,var(--gold2),var(--amber));color:#000;
+  font-family:'Rajdhani';font-size:.8rem;font-weight:700;padding:3px 10px;border-radius:20px;flex-shrink:0}
+
+/* MAIN */
+#main{margin-left:var(--sw);margin-top:50px;min-height:calc(100vh - 50px);
+  transition:margin-left .32s cubic-bezier(.4,0,.2,1);position:relative;z-index:1}
+#main.full{margin-left:0}
+
+/* PAGE ANIM */
+.pg{animation:pin .3s ease}
+@keyframes pin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;display:flex;align-items:flex-end}
+.hbg{position:absolute;inset:0;background-size:cover;background-position:center;
+  transition:opacity .5s;filter:brightness(.22) saturate(1.3)}
+.hov{position:absolute;inset:0;background:linear-gradient(160deg,rgba(7,16,31,.95) 0%,rgba(15,31,53,.7) 50%,rgba(7,16,31,.9) 100%)}
+.hc{position:relative;z-index:2;padding:40px 36px 36px;width:100%}
+.hey{font-family:'Rajdhani';font-size:.78rem;letter-spacing:3.5px;color:var(--gold);
+  text-transform:uppercase;margin-bottom:8px}
+.hh{font-family:'Cinzel',serif;font-size:clamp(1.4rem,3.5vw,2.4rem);font-weight:900;
+  color:#fff;line-height:1.2;margin-bottom:10px}
+.hh span{color:var(--gold)}
+.hsub{font-size:.85rem;color:var(--mut);max-width:460px;line-height:1.7;margin-bottom:22px}
+.hstats{display:flex;gap:24px;flex-wrap:wrap}
+.hsv{font-family:'Cinzel',serif;font-size:1.7rem;color:var(--gold);font-weight:700;line-height:1}
+.hsl{font-size:.67rem;color:var(--mut);font-family:'Rajdhani';text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+
+/* SECTION HEADER */
+.sh{padding:22px 28px 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sh h2{font-family:'Cinzel',serif;font-size:1.15rem;color:var(--gold)}
+
+/* BADGE */
+.bdg{display:inline-flex;align-items:center;padding:2px 9px;border-radius:20px;
+  font-size:.7rem;font-family:'Rajdhani';font-weight:700}
+.bg{background:rgba(245,166,35,.1);color:var(--gold);border:1px solid rgba(245,166,35,.25)}
+.bge{background:rgba(16,185,129,.1);color:var(--green);border:1px solid rgba(16,185,129,.25)}
+.bgr{background:rgba(239,68,68,.1);color:var(--red);border:1px solid rgba(239,68,68,.25)}
+.bgb{background:rgba(59,130,246,.1);color:var(--blue);border:1px solid rgba(59,130,246,.25)}
+.bgv{background:rgba(139,92,246,.1);color:var(--violet);border:1px solid rgba(139,92,246,.25)}
+.bga{background:rgba(245,158,11,.1);color:var(--amber);border:1px solid rgba(245,158,11,.25)}
+
+/* DIVIDER */
+.divg{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:6px 28px}
+
+/* CARD GRID */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;padding:20px 28px}
+.card{background:var(--card);border:1px solid var(--bdr);border-radius:14px;overflow:hidden;
+  cursor:pointer;transition:transform .28s,box-shadow .28s;text-decoration:none;display:block}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 50px rgba(245,166,35,.1)}
+.card img{width:100%;height:140px;object-fit:cover;display:block;
+  transition:filter .3s;filter:brightness(.78) saturate(1.1)}
+.card:hover img{filter:brightness(.9) saturate(1.3)}
+.cb{padding:14px 16px}
+.cico{font-size:1.2rem;margin-bottom:6px}
+.ct{font-family:'Cinzel',serif;font-size:.87rem;color:var(--gold);margin-bottom:4px}
+.cd{font-size:.75rem;color:var(--mut);line-height:1.5}
+.pbar{margin-top:10px;height:3px;background:rgba(255,255,255,.07);border-radius:2px;overflow:hidden}
+.pfill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--gold2),var(--green))}
+
+/* TODAY CHECKLIST */
+.tcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:8px;margin-top:12px}
+.tci{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--bdr);
+  border-radius:9px;padding:9px 11px;cursor:pointer;transition:all .18s;user-select:none}
+.tci:hover{border-color:rgba(245,166,35,.3);background:rgba(245,166,35,.04)}
+.tci.dn{background:rgba(16,185,129,.08);border-color:rgba(16,185,129,.3)}
+.tci.dn .tlbl{color:var(--green)}
+
+/* TABLE */
+.twrap{padding:14px 28px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:.8rem}
+th{background:var(--card2);color:var(--gold);font-family:'Rajdhani';font-weight:700;
+  padding:8px 11px;text-align:left;border-bottom:2px solid var(--bdr);
+  white-space:nowrap;font-size:.75rem;letter-spacing:.3px;position:sticky;top:0;z-index:1}
+td{padding:7px 11px;border-bottom:1px solid rgba(255,255,255,.04);color:var(--txt);vertical-align:middle}
+tr:hover td{background:rgba(245,166,35,.025)}
+.otr td{border-left:3px solid var(--amber)}
+.ntr td{border-left:3px solid var(--blue)}
+.mtr td{border-left:3px solid var(--violet)}
+
+/* CHECKBOX */
+.cbw{text-align:center}
+.ck{width:22px;height:22px;border:2px solid rgba(255,255,255,.18);border-radius:6px;
+  background:transparent;cursor:pointer;display:inline-flex;align-items:center;
+  justify-content:center;transition:all .18s;font-size:.8rem;
+  color:transparent;user-select:none;flex-shrink:0}
+.ck:hover{border-color:var(--green)}
+.ck.on{background:var(--green2);border-color:var(--green);color:#fff;animation:pop .2s ease}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.35)}100%{transform:scale(1)}}
+
+/* INPUT */
+.inp{background:var(--card2);border:1px solid var(--bdr);border-radius:7px;
+  color:var(--txt);padding:5px 9px;font-family:'Nunito';font-size:.78rem;
+  outline:none;transition:border-color .18s}
+.inp:focus{border-color:var(--gold)}
+
+/* PAGINATION */
+.pag{display:flex;align-items:center;justify-content:center;gap:6px;padding:16px;flex-wrap:wrap}
+.pgb{background:var(--card2);border:1px solid var(--bdr);color:var(--txt);
+  padding:5px 11px;border-radius:7px;cursor:pointer;font-family:'Rajdhani';
+  transition:all .18s;font-size:.8rem;font-weight:600}
+.pgb:hover{background:var(--gold2);color:#000;border-color:var(--gold)}
+.pgb.cur{background:var(--gold);color:#000;border-color:var(--gold)}
+.pgb:disabled{opacity:.3;cursor:not-allowed;pointer-events:none}
+
+/* MEAL CARDS */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;padding:16px 28px}
+.mc{background:var(--card);border:1px solid var(--bdr);border-radius:14px;overflow:hidden;
+  transition:transform .28s,box-shadow .28s}
+.mc:hover{transform:translateY(-4px);box-shadow:0 12px 36px rgba(0,0,0,.45)}
+.mc img{width:100%;height:165px;object-fit:cover;filter:brightness(.82)}
+.mcb{padding:15px}
+.mct{font-family:'Rajdhani';font-size:.72rem;letter-spacing:1px;text-transform:uppercase;font-weight:700}
+.mcn{font-family:'Cinzel',serif;font-size:.9rem;color:var(--txt);margin:3px 0 8px}
+.mci{font-size:.76rem;color:var(--mut);line-height:1.65;white-space:pre-line}
+.calb{display:inline-flex;align-items:center;gap:5px;background:rgba(245,166,35,.08);
+  border:1px solid rgba(245,166,35,.2);border-radius:20px;padding:2px 9px;
+  font-size:.7rem;color:var(--gold);margin-top:8px;font-family:'Rajdhani';font-weight:700}
+
+/* TIMELINE */
+.tl{padding:22px 28px;position:relative}
+.tl::before{content:'';position:absolute;left:46px;top:0;bottom:0;width:2px;
+  background:linear-gradient(180deg,var(--gold),var(--green),var(--blue))}
+.tli{display:flex;gap:18px;margin-bottom:28px;position:relative}
+.tlico{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:.85rem;flex-shrink:0;z-index:1;margin-top:4px;
+  border:2px solid currentColor}
+.tlb{flex:1;background:var(--card);border:1px solid var(--bdr);border-radius:12px;
+  padding:16px;transition:transform .22s}
+.tlb:hover{transform:translateX(4px)}
+
+/* PHASE CARDS */
+.phg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;padding:16px 28px}
+.phc{border-radius:14px;overflow:hidden;border:1px solid var(--bdr);transition:transform .28s}
+.phc:hover{transform:translateY(-4px)}
+
+/* FOOD GRID */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:13px;padding:14px 28px}
+.fc{background:var(--card);border:1px solid var(--bdr);border-radius:11px;padding:14px;
+  transition:transform .2s,box-shadow .2s}
+.fc:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.35)}
+
+/* OIL STEPS */
+.oilw{padding:12px 28px}
+.oils{display:flex;gap:13px;padding:13px;background:var(--card);border:1px solid var(--bdr);
+  border-radius:11px;margin-bottom:10px;transition:transform .2s}
+.oils:hover{transform:translateX(4px)}
+.oiln{width:29px;height:29px;border-radius:50%;background:var(--gold2);color:#000;
+  display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;
+  font-weight:700;font-size:.82rem;flex-shrink:0;margin-top:2px}
+
+/* QUOTE CARDS */
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;padding:16px 28px}
+.qc{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:24px;
+  position:relative;overflow:hidden;transition:transform .28s}
+.qc:hover{transform:translateY(-4px)}
+.qc::before{content:'"';position:absolute;top:-16px;left:12px;font-size:7rem;
+  color:rgba(245,166,35,.05);font-family:'Cinzel',serif;line-height:1;pointer-events:none}
+
+/* HAIR WEEK */
+.hwk{display:grid;grid-template-columns:repeat(7,1fr);gap:9px;padding:13px 28px}
+.hwd{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:11px 8px;
+  text-align:center;transition:transform .2s}
+.hwd:hover{transform:translateY(-3px)}
+.hwd.sp{border-color:rgba(245,166,35,.4);background:rgba(245,166,35,.04)}
+
+/* MCA GRID */
+.mcag{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;padding:16px 28px}
+.mcac{background:var(--card);border:1px solid var(--bdr);border-radius:14px;overflow:hidden;
+  transition:transform .28s,box-shadow .28s}
+.mcac:hover{transform:translateY(-4px);box-shadow:0 12px 36px rgba(0,0,0,.4)}
+
+/* TRIGGER CARDS */
+.trc{background:var(--card);border:1px solid var(--bdr);border-radius:10px;
+  padding:14px;margin-bottom:11px;transition:transform .2s}
+.trc:hover{transform:translateX(4px)}
+
+/* INFO BANNER */
+.ibanner{margin:14px 28px;padding:13px 17px;background:rgba(245,166,35,.06);
+  border:1px solid rgba(245,166,35,.2);border-radius:11px}
+
+/* CHART */
+.chwrap{padding:18px 28px}
+.chbox{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:18px}
+
+/* RESPONSIVE */
+@media(max-width:900px){:root{--sw:255px}}
+@media(max-width:768px){
+  #sb{transform:translateX(calc(-1 * var(--sw)))}
+  #sb.open{transform:translateX(0)!important}
+  #main,#tb{margin-left:0!important;left:0!important}
+  #tb{left:0}
+  .hwk{grid-template-columns:repeat(3,1fr)}
+  .hc{padding:28px 20px 24px}
+}
+@media(max-width:480px){
+  .cgrid,.mgrid,.phg,.fgrid,.mcag{grid-template-columns:1fr}
+  .tcg{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div id="ptcl"></div>
+
+<nav id="sb">
+  <div class="sb-logo" onclick="goto('dashboard')">
+    <h1>JOEL'S 365<br>MASTER SYSTEM</h1>
+    <p>20-March-2026 &#x2192; 19-March-2027</p>
+  </div>
+  <div class="sb-nav" id="sbnav"></div>
+  <div class="sb-foot">
+    <b id="sbday">Day 1 of 365</b><br>All data saved in your browser
+  </div>
+</nav>
+
+<header id="tb">
+  <button class="mbtn" id="mbtn" onclick="toggleSidebar()" title="Menu">
+    <i class="fas fa-bars"></i>
+  </button>
+  <span id="tb-ttl">Dashboard</span>
+  <span class="daybdg" id="tbday">Day 1</span>
+</header>
+
+<main id="main"></main>
+
+<script>
+var BIBLE=[{"day":1,"date":"20-March-2026","reading":"Genesis 1-4","testament":"OT","books":["Genesis"]},{"day":2,"date":"21-March-2026","reading":"Genesis 5-8","testament":"OT","books":["Genesis"]},{"day":3,"date":"22-March-2026","reading":"Genesis 9-12","testament":"OT","books":["Genesis"]},{"day":4,"date":"23-March-2026","reading":"Genesis 13-16","testament":"OT","books":["Genesis"]},{"day":5,"date":"24-March-2026","reading":"Genesis 17-20","testament":"OT","books":["Genesis"]},{"day":6,"date":"25-March-2026","reading":"Genesis 21-24","testament":"OT","books":["Genesis"]},{"day":7,"date":"26-March-2026","reading":"Genesis 25-28","testament":"OT","books":["Genesis"]},{"day":8,"date":"27-March-2026","reading":"Genesis 29-32","testament":"OT","books":["Genesis"]},{"day":9,"date":"28-March-2026","reading":"Genesis 33-36","testament":"OT","books":["Genesis"]},{"day":10,"date":"29-March-2026","reading":"Genesis 37-40","testament":"OT","books":["Genesis"]},{"day":11,"date":"30-March-2026","reading":"Genesis 41-44","testament":"OT","books":["Genesis"]},{"day":12,"date":"31-March-2026","reading":"Genesis 45-48","testament":"OT","books":["Genesis"]},{"day":13,"date":"01-April-2026","reading":"Genesis 49-50 | Exodus 1-2","testament":"OT","books":["Genesis","Exodus"]},{"day":14,"date":"02-April-2026","reading":"Exodus 3-6","testament":"OT","books":["Exodus"]},{"day":15,"date":"03-April-2026","reading":"Exodus 7-10","testament":"OT","books":["Exodus"]},{"day":16,"date":"04-April-2026","reading":"Exodus 11-14","testament":"OT","books":["Exodus"]},{"day":17,"date":"05-April-2026","reading":"Exodus 15-18","testament":"OT","books":["Exodus"]},{"day":18,"date":"06-April-2026","reading":"Exodus 19-22","testament":"OT","books":["Exodus"]},{"day":19,"date":"07-April-2026","reading":"Exodus 23-26","testament":"OT","books":["Exodus"]},{"day":20,"date":"08-April-2026","reading":"Exodus 27-30","testament":"OT","books":["Exodus"]},{"day":21,"date":"09-April-2026","reading":"Exodus 31-34","testament":"OT","books":["Exodus"]},{"day":22,"date":"10-April-2026","reading":"Exodus 35-38","testament":"OT","books":["Exodus"]},{"day":23,"date":"11-April-2026","reading":"Exodus 39-40 | Leviticus 1-2","testament":"OT","books":["Exodus","Leviticus"]},{"day":24,"date":"12-April-2026","reading":"Leviticus 3-6","testament":"OT","books":["Leviticus"]},{"day":25,"date":"13-April-2026","reading":"Leviticus 7-10","testament":"OT","books":["Leviticus"]},{"day":26,"date":"14-April-2026","reading":"Leviticus 11-14","testament":"OT","books":["Leviticus"]},{"day":27,"date":"15-April-2026","reading":"Leviticus 15-18","testament":"OT","books":["Leviticus"]},{"day":28,"date":"16-April-2026","reading":"Leviticus 19-22","testament":"OT","books":["Leviticus"]},{"day":29,"date":"17-April-2026","reading":"Leviticus 23-26","testament":"OT","books":["Leviticus"]},{"day":30,"date":"18-April-2026","reading":"Leviticus 27 | Numbers 1-3","testament":"OT","books":["Leviticus","Numbers"]},{"day":31,"date":"19-April-2026","reading":"Numbers 4-7","testament":"OT","books":["Numbers"]},{"day":32,"date":"20-April-2026","reading":"Numbers 8-11","testament":"OT","books":["Numbers"]},{"day":33,"date":"21-April-2026","reading":"Numbers 12-15","testament":"OT","books":["Numbers"]},{"day":34,"date":"22-April-2026","reading":"Numbers 16-19","testament":"OT","books":["Numbers"]},{"day":35,"date":"23-April-2026","reading":"Numbers 20-23","testament":"OT","books":["Numbers"]},{"day":36,"date":"24-April-2026","reading":"Numbers 24-27","testament":"OT","books":["Numbers"]},{"day":37,"date":"25-April-2026","reading":"Numbers 28-31","testament":"OT","books":["Numbers"]},{"day":38,"date":"26-April-2026","reading":"Numbers 32-35","testament":"OT","books":["Numbers"]},{"day":39,"date":"27-April-2026","reading":"Numbers 36 | Deuteronomy 1-3","testament":"OT","books":["Numbers","Deuteronomy"]},{"day":40,"date":"28-April-2026","reading":"Deuteronomy 4-7","testament":"OT","books":["Deuteronomy"]},{"day":41,"date":"29-April-2026","reading":"Deuteronomy 8-11","testament":"OT","books":["Deuteronomy"]},{"day":42,"date":"30-April-2026","reading":"Deuteronomy 12-15","testament":"OT","books":["Deuteronomy"]},{"day":43,"date":"01-May-2026","reading":"Deuteronomy 16-19","testament":"OT","books":["Deuteronomy"]},{"day":44,"date":"02-May-2026","reading":"Deuteronomy 20-23","testament":"OT","books":["Deuteronomy"]},{"day":45,"date":"03-May-2026","reading":"Deuteronomy 24-27","testament":"OT","books":["Deuteronomy"]},{"day":46,"date":"04-May-2026","reading":"Deuteronomy 28-31","testament":"OT","books":["Deuteronomy"]},{"day":47,"date":"05-May-2026","reading":"Deuteronomy 32-34 | Joshua 1","testament":"OT","books":["Deuteronomy","Joshua"]},{"day":48,"date":"06-May-2026","reading":"Joshua 2-5","testament":"OT","books":["Joshua"]},{"day":49,"date":"07-May-2026","reading":"Joshua 6-9","testament":"OT","books":["Joshua"]},{"day":50,"date":"08-May-2026","reading":"Joshua 10-13","testament":"OT","books":["Joshua"]},{"day":51,"date":"09-May-2026","reading":"Joshua 14-17","testament":"OT","books":["Joshua"]},{"day":52,"date":"10-May-2026","reading":"Joshua 18-21","testament":"OT","books":["Joshua"]},{"day":53,"date":"11-May-2026","reading":"Joshua 22-24 | Judges 1","testament":"OT","books":["Joshua","Judges"]},{"day":54,"date":"12-May-2026","reading":"Judges 2-5","testament":"OT","books":["Judges"]},{"day":55,"date":"13-May-2026","reading":"Judges 6-9","testament":"OT","books":["Judges"]},{"day":56,"date":"14-May-2026","reading":"Judges 10-13","testament":"OT","books":["Judges"]},{"day":57,"date":"15-May-2026","reading":"Judges 14-17","testament":"OT","books":["Judges"]},{"day":58,"date":"16-May-2026","reading":"Judges 18-21","testament":"OT","books":["Judges"]},{"day":59,"date":"17-May-2026","reading":"Ruth 1-4","testament":"OT","books":["Ruth"]},{"day":60,"date":"18-May-2026","reading":"1 Samuel 1-4","testament":"OT","books":["1 Samuel"]},{"day":61,"date":"19-May-2026","reading":"1 Samuel 5-8","testament":"OT","books":["1 Samuel"]},{"day":62,"date":"20-May-2026","reading":"1 Samuel 9-12","testament":"OT","books":["1 Samuel"]},{"day":63,"date":"21-May-2026","reading":"1 Samuel 13-16","testament":"OT","books":["1 Samuel"]},{"day":64,"date":"22-May-2026","reading":"1 Samuel 17-20","testament":"OT","books":["1 Samuel"]},{"day":65,"date":"23-May-2026","reading":"1 Samuel 21-24","testament":"OT","books":["1 Samuel"]},{"day":66,"date":"24-May-2026","reading":"1 Samuel 25-28","testament":"OT","books":["1 Samuel"]},{"day":67,"date":"25-May-2026","reading":"1 Samuel 29-31 | 2 Samuel 1","testament":"OT","books":["1 Samuel","2 Samuel"]},{"day":68,"date":"26-May-2026","reading":"2 Samuel 2-5","testament":"OT","books":["2 Samuel"]},{"day":69,"date":"27-May-2026","reading":"2 Samuel 6-9","testament":"OT","books":["2 Samuel"]},{"day":70,"date":"28-May-2026","reading":"2 Samuel 10-13","testament":"OT","books":["2 Samuel"]},{"day":71,"date":"29-May-2026","reading":"2 Samuel 14-17","testament":"OT","books":["2 Samuel"]},{"day":72,"date":"30-May-2026","reading":"2 Samuel 18-21","testament":"OT","books":["2 Samuel"]},{"day":73,"date":"31-May-2026","reading":"2 Samuel 22-24 | 1 Kings 1","testament":"OT","books":["2 Samuel","1 Kings"]},{"day":74,"date":"01-June-2026","reading":"1 Kings 2-5","testament":"OT","books":["1 Kings"]},{"day":75,"date":"02-June-2026","reading":"1 Kings 6-9","testament":"OT","books":["1 Kings"]},{"day":76,"date":"03-June-2026","reading":"1 Kings 10-13","testament":"OT","books":["1 Kings"]},{"day":77,"date":"04-June-2026","reading":"1 Kings 14-17","testament":"OT","books":["1 Kings"]},{"day":78,"date":"05-June-2026","reading":"1 Kings 18-21","testament":"OT","books":["1 Kings"]},{"day":79,"date":"06-June-2026","reading":"1 Kings 22 | 2 Kings 1-3","testament":"OT","books":["1 Kings","2 Kings"]},{"day":80,"date":"07-June-2026","reading":"2 Kings 4-7","testament":"OT","books":["2 Kings"]},{"day":81,"date":"08-June-2026","reading":"2 Kings 8-11","testament":"OT","books":["2 Kings"]},{"day":82,"date":"09-June-2026","reading":"2 Kings 12-15","testament":"OT","books":["2 Kings"]},{"day":83,"date":"10-June-2026","reading":"2 Kings 16-19","testament":"OT","books":["2 Kings"]},{"day":84,"date":"11-June-2026","reading":"2 Kings 20-23","testament":"OT","books":["2 Kings"]},{"day":85,"date":"12-June-2026","reading":"2 Kings 24-25 | 1 Chronicles 1-2","testament":"OT","books":["2 Kings","1 Chronicles"]},{"day":86,"date":"13-June-2026","reading":"1 Chronicles 3-6","testament":"OT","books":["1 Chronicles"]},{"day":87,"date":"14-June-2026","reading":"1 Chronicles 7-10","testament":"OT","books":["1 Chronicles"]},{"day":88,"date":"15-June-2026","reading":"1 Chronicles 11-14","testament":"OT","books":["1 Chronicles"]},{"day":89,"date":"16-June-2026","reading":"1 Chronicles 15-18","testament":"OT","books":["1 Chronicles"]},{"day":90,"date":"17-June-2026","reading":"1 Chronicles 19-22","testament":"OT","books":["1 Chronicles"]},{"day":91,"date":"18-June-2026","reading":"1 Chronicles 23-26","testament":"OT","books":["1 Chronicles"]},{"day":92,"date":"19-June-2026","reading":"1 Chronicles 27-29 | 2 Chronicles 1","testament":"OT","books":["1 Chronicles","2 Chronicles"]},{"day":93,"date":"20-June-2026","reading":"2 Chronicles 2-5","testament":"OT","books":["2 Chronicles"]},{"day":94,"date":"21-June-2026","reading":"2 Chronicles 6-9","testament":"OT","books":["2 Chronicles"]},{"day":95,"date":"22-June-2026","reading":"2 Chronicles 10-12","testament":"OT","books":["2 Chronicles"]},{"day":96,"date":"23-June-2026","reading":"2 Chronicles 13-15","testament":"OT","books":["2 Chronicles"]},{"day":97,"date":"24-June-2026","reading":"2 Chronicles 16-18","testament":"OT","books":["2 Chronicles"]},{"day":98,"date":"25-June-2026","reading":"2 Chronicles 19-21","testament":"OT","books":["2 Chronicles"]},{"day":99,"date":"26-June-2026","reading":"2 Chronicles 22-24","testament":"OT","books":["2 Chronicles"]},{"day":100,"date":"27-June-2026","reading":"2 Chronicles 25-27","testament":"OT","books":["2 Chronicles"]},{"day":101,"date":"28-June-2026","reading":"2 Chronicles 28-30","testament":"OT","books":["2 Chronicles"]},{"day":102,"date":"29-June-2026","reading":"2 Chronicles 31-33","testament":"OT","books":["2 Chronicles"]},{"day":103,"date":"30-June-2026","reading":"2 Chronicles 34-36","testament":"OT","books":["2 Chronicles"]},{"day":104,"date":"01-July-2026","reading":"Ezra 1-3","testament":"OT","books":["Ezra"]},{"day":105,"date":"02-July-2026","reading":"Ezra 4-6","testament":"OT","books":["Ezra"]},{"day":106,"date":"03-July-2026","reading":"Ezra 7-9","testament":"OT","books":["Ezra"]},{"day":107,"date":"04-July-2026","reading":"Ezra 10 | Nehemiah 1-2","testament":"OT","books":["Ezra","Nehemiah"]},{"day":108,"date":"05-July-2026","reading":"Nehemiah 3-5","testament":"OT","books":["Nehemiah"]},{"day":109,"date":"06-July-2026","reading":"Nehemiah 6-8","testament":"OT","books":["Nehemiah"]},{"day":110,"date":"07-July-2026","reading":"Nehemiah 9-11","testament":"OT","books":["Nehemiah"]},{"day":111,"date":"08-July-2026","reading":"Nehemiah 12-13 | Esther 1","testament":"OT","books":["Nehemiah","Esther"]},{"day":112,"date":"09-July-2026","reading":"Esther 2-4","testament":"OT","books":["Esther"]},{"day":113,"date":"10-July-2026","reading":"Esther 5-7","testament":"OT","books":["Esther"]},{"day":114,"date":"11-July-2026","reading":"Esther 8-10","testament":"OT","books":["Esther"]},{"day":115,"date":"12-July-2026","reading":"Job 1-3","testament":"OT","books":["Job"]},{"day":116,"date":"13-July-2026","reading":"Job 4-6","testament":"OT","books":["Job"]},{"day":117,"date":"14-July-2026","reading":"Job 7-9","testament":"OT","books":["Job"]},{"day":118,"date":"15-July-2026","reading":"Job 10-12","testament":"OT","books":["Job"]},{"day":119,"date":"16-July-2026","reading":"Job 13-15","testament":"OT","books":["Job"]},{"day":120,"date":"17-July-2026","reading":"Job 16-18","testament":"OT","books":["Job"]},{"day":121,"date":"18-July-2026","reading":"Job 19-21","testament":"OT","books":["Job"]},{"day":122,"date":"19-July-2026","reading":"Job 22-24","testament":"OT","books":["Job"]},{"day":123,"date":"20-July-2026","reading":"Job 25-27","testament":"OT","books":["Job"]},{"day":124,"date":"21-July-2026","reading":"Job 28-30","testament":"OT","books":["Job"]},{"day":125,"date":"22-July-2026","reading":"Job 31-33","testament":"OT","books":["Job"]},{"day":126,"date":"23-July-2026","reading":"Job 34-36","testament":"OT","books":["Job"]},{"day":127,"date":"24-July-2026","reading":"Job 37-39","testament":"OT","books":["Job"]},{"day":128,"date":"25-July-2026","reading":"Job 40-42","testament":"OT","books":["Job"]},{"day":129,"date":"26-July-2026","reading":"Psalms 1-3","testament":"OT","books":["Psalms"]},{"day":130,"date":"27-July-2026","reading":"Psalms 4-6","testament":"OT","books":["Psalms"]},{"day":131,"date":"28-July-2026","reading":"Psalms 7-9","testament":"OT","books":["Psalms"]},{"day":132,"date":"29-July-2026","reading":"Psalms 10-12","testament":"OT","books":["Psalms"]},{"day":133,"date":"30-July-2026","reading":"Psalms 13-15","testament":"OT","books":["Psalms"]},{"day":134,"date":"31-July-2026","reading":"Psalms 16-18","testament":"OT","books":["Psalms"]},{"day":135,"date":"01-August-2026","reading":"Psalms 19-21","testament":"OT","books":["Psalms"]},{"day":136,"date":"02-August-2026","reading":"Psalms 22-24","testament":"OT","books":["Psalms"]},{"day":137,"date":"03-August-2026","reading":"Psalms 25-27","testament":"OT","books":["Psalms"]},{"day":138,"date":"04-August-2026","reading":"Psalms 28-30","testament":"OT","books":["Psalms"]},{"day":139,"date":"05-August-2026","reading":"Psalms 31-33","testament":"OT","books":["Psalms"]},{"day":140,"date":"06-August-2026","reading":"Psalms 34-36","testament":"OT","books":["Psalms"]},{"day":141,"date":"07-August-2026","reading":"Psalms 37-39","testament":"OT","books":["Psalms"]},{"day":142,"date":"08-August-2026","reading":"Psalms 40-42","testament":"OT","books":["Psalms"]},{"day":143,"date":"09-August-2026","reading":"Psalms 43-45","testament":"OT","books":["Psalms"]},{"day":144,"date":"10-August-2026","reading":"Psalms 46-48","testament":"OT","books":["Psalms"]},{"day":145,"date":"11-August-2026","reading":"Psalms 49-51","testament":"OT","books":["Psalms"]},{"day":146,"date":"12-August-2026","reading":"Psalms 52-54","testament":"OT","books":["Psalms"]},{"day":147,"date":"13-August-2026","reading":"Psalms 55-57","testament":"OT","books":["Psalms"]},{"day":148,"date":"14-August-2026","reading":"Psalms 58-60","testament":"OT","books":["Psalms"]},{"day":149,"date":"15-August-2026","reading":"Psalms 61-63","testament":"OT","books":["Psalms"]},{"day":150,"date":"16-August-2026","reading":"Psalms 64-66","testament":"OT","books":["Psalms"]},{"day":151,"date":"17-August-2026","reading":"Psalms 67-69","testament":"OT","books":["Psalms"]},{"day":152,"date":"18-August-2026","reading":"Psalms 70-72","testament":"OT","books":["Psalms"]},{"day":153,"date":"19-August-2026","reading":"Psalms 73-75","testament":"OT","books":["Psalms"]},{"day":154,"date":"20-August-2026","reading":"Psalms 76-78","testament":"OT","books":["Psalms"]},{"day":155,"date":"21-August-2026","reading":"Psalms 79-81","testament":"OT","books":["Psalms"]},{"day":156,"date":"22-August-2026","reading":"Psalms 82-84","testament":"OT","books":["Psalms"]},{"day":157,"date":"23-August-2026","reading":"Psalms 85-87","testament":"OT","books":["Psalms"]},{"day":158,"date":"24-August-2026","reading":"Psalms 88-90","testament":"OT","books":["Psalms"]},{"day":159,"date":"25-August-2026","reading":"Psalms 91-93","testament":"OT","books":["Psalms"]},{"day":160,"date":"26-August-2026","reading":"Psalms 94-96","testament":"OT","books":["Psalms"]},{"day":161,"date":"27-August-2026","reading":"Psalms 97-99","testament":"OT","books":["Psalms"]},{"day":162,"date":"28-August-2026","reading":"Psalms 100-102","testament":"OT","books":["Psalms"]},{"day":163,"date":"29-August-2026","reading":"Psalms 103-105","testament":"OT","books":["Psalms"]},{"day":164,"date":"30-August-2026","reading":"Psalms 106-108","testament":"OT","books":["Psalms"]},{"day":165,"date":"31-August-2026","reading":"Psalms 109-111","testament":"OT","books":["Psalms"]},{"day":166,"date":"01-September-2026","reading":"Psalms 112-114","testament":"OT","books":["Psalms"]},{"day":167,"date":"02-September-2026","reading":"Psalms 115-117","testament":"OT","books":["Psalms"]},{"day":168,"date":"03-September-2026","reading":"Psalms 118-120","testament":"OT","books":["Psalms"]},{"day":169,"date":"04-September-2026","reading":"Psalms 121-123","testament":"OT","books":["Psalms"]},{"day":170,"date":"05-September-2026","reading":"Psalms 124-126","testament":"OT","books":["Psalms"]},{"day":171,"date":"06-September-2026","reading":"Psalms 127-129","testament":"OT","books":["Psalms"]},{"day":172,"date":"07-September-2026","reading":"Psalms 130-132","testament":"OT","books":["Psalms"]},{"day":173,"date":"08-September-2026","reading":"Psalms 133-135","testament":"OT","books":["Psalms"]},{"day":174,"date":"09-September-2026","reading":"Psalms 136-138","testament":"OT","books":["Psalms"]},{"day":175,"date":"10-September-2026","reading":"Psalms 139-141","testament":"OT","books":["Psalms"]},{"day":176,"date":"11-September-2026","reading":"Psalms 142-144","testament":"OT","books":["Psalms"]},{"day":177,"date":"12-September-2026","reading":"Psalms 145-147","testament":"OT","books":["Psalms"]},{"day":178,"date":"13-September-2026","reading":"Psalms 148-150","testament":"OT","books":["Psalms"]},{"day":179,"date":"14-September-2026","reading":"Proverbs 1-3","testament":"OT","books":["Proverbs"]},{"day":180,"date":"15-September-2026","reading":"Proverbs 4-6","testament":"OT","books":["Proverbs"]},{"day":181,"date":"16-September-2026","reading":"Proverbs 7-9","testament":"OT","books":["Proverbs"]},{"day":182,"date":"17-September-2026","reading":"Proverbs 10-12","testament":"OT","books":["Proverbs"]},{"day":183,"date":"18-September-2026","reading":"Proverbs 13-15","testament":"OT","books":["Proverbs"]},{"day":184,"date":"19-September-2026","reading":"Proverbs 16-18","testament":"OT","books":["Proverbs"]},{"day":185,"date":"20-September-2026","reading":"Proverbs 19-21","testament":"OT","books":["Proverbs"]},{"day":186,"date":"21-September-2026","reading":"Proverbs 22-24","testament":"OT","books":["Proverbs"]},{"day":187,"date":"22-September-2026","reading":"Proverbs 25-27","testament":"OT","books":["Proverbs"]},{"day":188,"date":"23-September-2026","reading":"Proverbs 28-30","testament":"OT","books":["Proverbs"]},{"day":189,"date":"24-September-2026","reading":"Proverbs 31 | Ecclesiastes 1-2","testament":"OT","books":["Proverbs","Ecclesiastes"]},{"day":190,"date":"25-September-2026","reading":"Ecclesiastes 3-5","testament":"OT","books":["Ecclesiastes"]},{"day":191,"date":"26-September-2026","reading":"Ecclesiastes 6-8","testament":"OT","books":["Ecclesiastes"]},{"day":192,"date":"27-September-2026","reading":"Ecclesiastes 9-11","testament":"OT","books":["Ecclesiastes"]},{"day":193,"date":"28-September-2026","reading":"Ecclesiastes 12 | Song of Solomon 1-2","testament":"OT","books":["Ecclesiastes","Song of Solomon"]},{"day":194,"date":"29-September-2026","reading":"Song of Solomon 3-5","testament":"OT","books":["Song of Solomon"]},{"day":195,"date":"30-September-2026","reading":"Song of Solomon 6-8","testament":"OT","books":["Song of Solomon"]},{"day":196,"date":"01-October-2026","reading":"Isaiah 1-3","testament":"OT","books":["Isaiah"]},{"day":197,"date":"02-October-2026","reading":"Isaiah 4-6","testament":"OT","books":["Isaiah"]},{"day":198,"date":"03-October-2026","reading":"Isaiah 7-9","testament":"OT","books":["Isaiah"]},{"day":199,"date":"04-October-2026","reading":"Isaiah 10-12","testament":"OT","books":["Isaiah"]},{"day":200,"date":"05-October-2026","reading":"Isaiah 13-15","testament":"OT","books":["Isaiah"]},{"day":201,"date":"06-October-2026","reading":"Isaiah 16-18","testament":"OT","books":["Isaiah"]},{"day":202,"date":"07-October-2026","reading":"Isaiah 19-21","testament":"OT","books":["Isaiah"]},{"day":203,"date":"08-October-2026","reading":"Isaiah 22-24","testament":"OT","books":["Isaiah"]},{"day":204,"date":"09-October-2026","reading":"Isaiah 25-27","testament":"OT","books":["Isaiah"]},{"day":205,"date":"10-October-2026","reading":"Isaiah 28-30","testament":"OT","books":["Isaiah"]},{"day":206,"date":"11-October-2026","reading":"Isaiah 31-33","testament":"OT","books":["Isaiah"]},{"day":207,"date":"12-October-2026","reading":"Isaiah 34-36","testament":"OT","books":["Isaiah"]},{"day":208,"date":"13-October-2026","reading":"Isaiah 37-39","testament":"OT","books":["Isaiah"]},{"day":209,"date":"14-October-2026","reading":"Isaiah 40-42","testament":"OT","books":["Isaiah"]},{"day":210,"date":"15-October-2026","reading":"Isaiah 43-45","testament":"OT","books":["Isaiah"]},{"day":211,"date":"16-October-2026","reading":"Isaiah 46-48","testament":"OT","books":["Isaiah"]},{"day":212,"date":"17-October-2026","reading":"Isaiah 49-51","testament":"OT","books":["Isaiah"]},{"day":213,"date":"18-October-2026","reading":"Isaiah 52-54","testament":"OT","books":["Isaiah"]},{"day":214,"date":"19-October-2026","reading":"Isaiah 55-57","testament":"OT","books":["Isaiah"]},{"day":215,"date":"20-October-2026","reading":"Isaiah 58-60","testament":"OT","books":["Isaiah"]},{"day":216,"date":"21-October-2026","reading":"Isaiah 61-63","testament":"OT","books":["Isaiah"]},{"day":217,"date":"22-October-2026","reading":"Isaiah 64-66","testament":"OT","books":["Isaiah"]},{"day":218,"date":"23-October-2026","reading":"Jeremiah 1-3","testament":"OT","books":["Jeremiah"]},{"day":219,"date":"24-October-2026","reading":"Jeremiah 4-6","testament":"OT","books":["Jeremiah"]},{"day":220,"date":"25-October-2026","reading":"Jeremiah 7-9","testament":"OT","books":["Jeremiah"]},{"day":221,"date":"26-October-2026","reading":"Jeremiah 10-12","testament":"OT","books":["Jeremiah"]},{"day":222,"date":"27-October-2026","reading":"Jeremiah 13-15","testament":"OT","books":["Jeremiah"]},{"day":223,"date":"28-October-2026","reading":"Jeremiah 16-18","testament":"OT","books":["Jeremiah"]},{"day":224,"date":"29-October-2026","reading":"Jeremiah 19-21","testament":"OT","books":["Jeremiah"]},{"day":225,"date":"30-October-2026","reading":"Jeremiah 22-24","testament":"OT","books":["Jeremiah"]},{"day":226,"date":"31-October-2026","reading":"Jeremiah 25-27","testament":"OT","books":["Jeremiah"]},{"day":227,"date":"01-November-2026","reading":"Jeremiah 28-30","testament":"OT","books":["Jeremiah"]},{"day":228,"date":"02-November-2026","reading":"Jeremiah 31-33","testament":"OT","books":["Jeremiah"]},{"day":229,"date":"03-November-2026","reading":"Jeremiah 34-36","testament":"OT","books":["Jeremiah"]},{"day":230,"date":"04-November-2026","reading":"Jeremiah 37-39","testament":"OT","books":["Jeremiah"]},{"day":231,"date":"05-November-2026","reading":"Jeremiah 40-42","testament":"OT","books":["Jeremiah"]},{"day":232,"date":"06-November-2026","reading":"Jeremiah 43-45","testament":"OT","books":["Jeremiah"]},{"day":233,"date":"07-November-2026","reading":"Jeremiah 46-48","testament":"OT","books":["Jeremiah"]},{"day":234,"date":"08-November-2026","reading":"Jeremiah 49-51","testament":"OT","books":["Jeremiah"]},{"day":235,"date":"09-November-2026","reading":"Jeremiah 52 | Lamentations 1-2","testament":"OT","books":["Jeremiah","Lamentations"]},{"day":236,"date":"10-November-2026","reading":"Lamentations 3-5","testament":"OT","books":["Lamentations"]},{"day":237,"date":"11-November-2026","reading":"Ezekiel 1-3","testament":"OT","books":["Ezekiel"]},{"day":238,"date":"12-November-2026","reading":"Ezekiel 4-6","testament":"OT","books":["Ezekiel"]},{"day":239,"date":"13-November-2026","reading":"Ezekiel 7-9","testament":"OT","books":["Ezekiel"]},{"day":240,"date":"14-November-2026","reading":"Ezekiel 10-12","testament":"OT","books":["Ezekiel"]},{"day":241,"date":"15-November-2026","reading":"Ezekiel 13-15","testament":"OT","books":["Ezekiel"]},{"day":242,"date":"16-November-2026","reading":"Ezekiel 16-18","testament":"OT","books":["Ezekiel"]},{"day":243,"date":"17-November-2026","reading":"Ezekiel 19-21","testament":"OT","books":["Ezekiel"]},{"day":244,"date":"18-November-2026","reading":"Ezekiel 22-24","testament":"OT","books":["Ezekiel"]},{"day":245,"date":"19-November-2026","reading":"Ezekiel 25-27","testament":"OT","books":["Ezekiel"]},{"day":246,"date":"20-November-2026","reading":"Ezekiel 28-30","testament":"OT","books":["Ezekiel"]},{"day":247,"date":"21-November-2026","reading":"Ezekiel 31-33","testament":"OT","books":["Ezekiel"]},{"day":248,"date":"22-November-2026","reading":"Ezekiel 34-36","testament":"OT","books":["Ezekiel"]},{"day":249,"date":"23-November-2026","reading":"Ezekiel 37-39","testament":"OT","books":["Ezekiel"]},{"day":250,"date":"24-November-2026","reading":"Ezekiel 40-42","testament":"OT","books":["Ezekiel"]},{"day":251,"date":"25-November-2026","reading":"Ezekiel 43-45","testament":"OT","books":["Ezekiel"]},{"day":252,"date":"26-November-2026","reading":"Ezekiel 46-48","testament":"OT","books":["Ezekiel"]},{"day":253,"date":"27-November-2026","reading":"Daniel 1-3","testament":"OT","books":["Daniel"]},{"day":254,"date":"28-November-2026","reading":"Daniel 4-6","testament":"OT","books":["Daniel"]},{"day":255,"date":"29-November-2026","reading":"Daniel 7-9","testament":"OT","books":["Daniel"]},{"day":256,"date":"30-November-2026","reading":"Daniel 10-12","testament":"OT","books":["Daniel"]},{"day":257,"date":"01-December-2026","reading":"Hosea 1-3","testament":"OT","books":["Hosea"]},{"day":258,"date":"02-December-2026","reading":"Hosea 4-6","testament":"OT","books":["Hosea"]},{"day":259,"date":"03-December-2026","reading":"Hosea 7-9","testament":"OT","books":["Hosea"]},{"day":260,"date":"04-December-2026","reading":"Hosea 10-12","testament":"OT","books":["Hosea"]},{"day":261,"date":"05-December-2026","reading":"Hosea 13-14 | Joel 1","testament":"OT","books":["Hosea","Joel"]},{"day":262,"date":"06-December-2026","reading":"Joel 2-3 | Amos 1","testament":"OT","books":["Joel","Amos"]},{"day":263,"date":"07-December-2026","reading":"Amos 2-4","testament":"OT","books":["Amos"]},{"day":264,"date":"08-December-2026","reading":"Amos 5-7","testament":"OT","books":["Amos"]},{"day":265,"date":"09-December-2026","reading":"Amos 8-9 | Obadiah 1","testament":"OT","books":["Amos","Obadiah"]},{"day":266,"date":"10-December-2026","reading":"Jonah 1-3","testament":"OT","books":["Jonah"]},{"day":267,"date":"11-December-2026","reading":"Jonah 4 | Micah 1-2","testament":"OT","books":["Jonah","Micah"]},{"day":268,"date":"12-December-2026","reading":"Micah 3-5","testament":"OT","books":["Micah"]},{"day":269,"date":"13-December-2026","reading":"Micah 6-7 | Nahum 1","testament":"OT","books":["Micah","Nahum"]},{"day":270,"date":"14-December-2026","reading":"Nahum 2-3 | Habakkuk 1","testament":"OT","books":["Nahum","Habakkuk"]},{"day":271,"date":"15-December-2026","reading":"Habakkuk 2-3 | Zephaniah 1","testament":"OT","books":["Habakkuk","Zephaniah"]},{"day":272,"date":"16-December-2026","reading":"Zephaniah 2-3 | Haggai 1","testament":"OT","books":["Zephaniah","Haggai"]},{"day":273,"date":"17-December-2026","reading":"Haggai 2 | Zechariah 1-2","testament":"OT","books":["Haggai","Zechariah"]},{"day":274,"date":"18-December-2026","reading":"Zechariah 3-5","testament":"OT","books":["Zechariah"]},{"day":275,"date":"19-December-2026","reading":"Zechariah 6-8","testament":"OT","books":["Zechariah"]},{"day":276,"date":"20-December-2026","reading":"Zechariah 9-11","testament":"OT","books":["Zechariah"]},{"day":277,"date":"21-December-2026","reading":"Zechariah 12-14","testament":"OT","books":["Zechariah"]},{"day":278,"date":"22-December-2026","reading":"Malachi 1-3","testament":"OT","books":["Malachi"]},{"day":279,"date":"23-December-2026","reading":"Malachi 4 | Matthew 1-2","testament":"OT+NT","books":["Malachi","Matthew"]},{"day":280,"date":"24-December-2026","reading":"Matthew 3-5","testament":"NT","books":["Matthew"]},{"day":281,"date":"25-December-2026","reading":"Matthew 6-8","testament":"NT","books":["Matthew"]},{"day":282,"date":"26-December-2026","reading":"Matthew 9-11","testament":"NT","books":["Matthew"]},{"day":283,"date":"27-December-2026","reading":"Matthew 12-14","testament":"NT","books":["Matthew"]},{"day":284,"date":"28-December-2026","reading":"Matthew 15-17","testament":"NT","books":["Matthew"]},{"day":285,"date":"29-December-2026","reading":"Matthew 18-20","testament":"NT","books":["Matthew"]},{"day":286,"date":"30-December-2026","reading":"Matthew 21-23","testament":"NT","books":["Matthew"]},{"day":287,"date":"31-December-2026","reading":"Matthew 24-26","testament":"NT","books":["Matthew"]},{"day":288,"date":"01-January-2027","reading":"Matthew 27-28 | Mark 1","testament":"NT","books":["Matthew","Mark"]},{"day":289,"date":"02-January-2027","reading":"Mark 2-4","testament":"NT","books":["Mark"]},{"day":290,"date":"03-January-2027","reading":"Mark 5-7","testament":"NT","books":["Mark"]},{"day":291,"date":"04-January-2027","reading":"Mark 8-10","testament":"NT","books":["Mark"]},{"day":292,"date":"05-January-2027","reading":"Mark 11-13","testament":"NT","books":["Mark"]},{"day":293,"date":"06-January-2027","reading":"Mark 14-16","testament":"NT","books":["Mark"]},{"day":294,"date":"07-January-2027","reading":"Luke 1-3","testament":"NT","books":["Luke"]},{"day":295,"date":"08-January-2027","reading":"Luke 4-6","testament":"NT","books":["Luke"]},{"day":296,"date":"09-January-2027","reading":"Luke 7-9","testament":"NT","books":["Luke"]},{"day":297,"date":"10-January-2027","reading":"Luke 10-12","testament":"NT","books":["Luke"]},{"day":298,"date":"11-January-2027","reading":"Luke 13-15","testament":"NT","books":["Luke"]},{"day":299,"date":"12-January-2027","reading":"Luke 16-18","testament":"NT","books":["Luke"]},{"day":300,"date":"13-January-2027","reading":"Luke 19-21","testament":"NT","books":["Luke"]},{"day":301,"date":"14-January-2027","reading":"Luke 22-24","testament":"NT","books":["Luke"]},{"day":302,"date":"15-January-2027","reading":"John 1-3","testament":"NT","books":["John"]},{"day":303,"date":"16-January-2027","reading":"John 4-6","testament":"NT","books":["John"]},{"day":304,"date":"17-January-2027","reading":"John 7-9","testament":"NT","books":["John"]},{"day":305,"date":"18-January-2027","reading":"John 10-12","testament":"NT","books":["John"]},{"day":306,"date":"19-January-2027","reading":"John 13-15","testament":"NT","books":["John"]},{"day":307,"date":"20-January-2027","reading":"John 16-18","testament":"NT","books":["John"]},{"day":308,"date":"21-January-2027","reading":"John 19-21","testament":"NT","books":["John"]},{"day":309,"date":"22-January-2027","reading":"Acts 1-3","testament":"NT","books":["Acts"]},{"day":310,"date":"23-January-2027","reading":"Acts 4-6","testament":"NT","books":["Acts"]},{"day":311,"date":"24-January-2027","reading":"Acts 7-9","testament":"NT","books":["Acts"]},{"day":312,"date":"25-January-2027","reading":"Acts 10-12","testament":"NT","books":["Acts"]},{"day":313,"date":"26-January-2027","reading":"Acts 13-15","testament":"NT","books":["Acts"]},{"day":314,"date":"27-January-2027","reading":"Acts 16-18","testament":"NT","books":["Acts"]},{"day":315,"date":"28-January-2027","reading":"Acts 19-21","testament":"NT","books":["Acts"]},{"day":316,"date":"29-January-2027","reading":"Acts 22-24","testament":"NT","books":["Acts"]},{"day":317,"date":"30-January-2027","reading":"Acts 25-27","testament":"NT","books":["Acts"]},{"day":318,"date":"31-January-2027","reading":"Acts 28 | Romans 1-2","testament":"NT","books":["Acts","Romans"]},{"day":319,"date":"01-February-2027","reading":"Romans 3-5","testament":"NT","books":["Romans"]},{"day":320,"date":"02-February-2027","reading":"Romans 6-8","testament":"NT","books":["Romans"]},{"day":321,"date":"03-February-2027","reading":"Romans 9-11","testament":"NT","books":["Romans"]},{"day":322,"date":"04-February-2027","reading":"Romans 12-14","testament":"NT","books":["Romans"]},{"day":323,"date":"05-February-2027","reading":"Romans 15-16 | 1 Corinthians 1","testament":"NT","books":["Romans","1 Corinthians"]},{"day":324,"date":"06-February-2027","reading":"1 Corinthians 2-4","testament":"NT","books":["1 Corinthians"]},{"day":325,"date":"07-February-2027","reading":"1 Corinthians 5-7","testament":"NT","books":["1 Corinthians"]},{"day":326,"date":"08-February-2027","reading":"1 Corinthians 8-10","testament":"NT","books":["1 Corinthians"]},{"day":327,"date":"09-February-2027","reading":"1 Corinthians 11-13","testament":"NT","books":["1 Corinthians"]},{"day":328,"date":"10-February-2027","reading":"1 Corinthians 14-16","testament":"NT","books":["1 Corinthians"]},{"day":329,"date":"11-February-2027","reading":"2 Corinthians 1-3","testament":"NT","books":["2 Corinthians"]},{"day":330,"date":"12-February-2027","reading":"2 Corinthians 4-6","testament":"NT","books":["2 Corinthians"]},{"day":331,"date":"13-February-2027","reading":"2 Corinthians 7-9","testament":"NT","books":["2 Corinthians"]},{"day":332,"date":"14-February-2027","reading":"2 Corinthians 10-12","testament":"NT","books":["2 Corinthians"]},{"day":333,"date":"15-February-2027","reading":"2 Corinthians 13 | Galatians 1-2","testament":"NT","books":["2 Corinthians","Galatians"]},{"day":334,"date":"16-February-2027","reading":"Galatians 3-5","testament":"NT","books":["Galatians"]},{"day":335,"date":"17-February-2027","reading":"Galatians 6 | Ephesians 1-2","testament":"NT","books":["Galatians","Ephesians"]},{"day":336,"date":"18-February-2027","reading":"Ephesians 3-5","testament":"NT","books":["Ephesians"]},{"day":337,"date":"19-February-2027","reading":"Ephesians 6 | Philippians 1-2","testament":"NT","books":["Ephesians","Philippians"]},{"day":338,"date":"20-February-2027","reading":"Philippians 3-4 | Colossians 1","testament":"NT","books":["Philippians","Colossians"]},{"day":339,"date":"21-February-2027","reading":"Colossians 2-4","testament":"NT","books":["Colossians"]},{"day":340,"date":"22-February-2027","reading":"1 Thessalonians 1-3","testament":"NT","books":["1 Thessalonians"]},{"day":341,"date":"23-February-2027","reading":"1 Thessalonians 4-5 | 2 Thessalonians 1","testament":"NT","books":["1 Thessalonians","2 Thessalonians"]},{"day":342,"date":"24-February-2027","reading":"2 Thessalonians 2-3 | 1 Timothy 1","testament":"NT","books":["2 Thessalonians","1 Timothy"]},{"day":343,"date":"25-February-2027","reading":"1 Timothy 2-4","testament":"NT","books":["1 Timothy"]},{"day":344,"date":"26-February-2027","reading":"1 Timothy 5-6 | 2 Timothy 1","testament":"NT","books":["1 Timothy","2 Timothy"]},{"day":345,"date":"27-February-2027","reading":"2 Timothy 2-4","testament":"NT","books":["2 Timothy"]},{"day":346,"date":"28-February-2027","reading":"Titus 1-3","testament":"NT","books":["Titus"]},{"day":347,"date":"01-March-2027","reading":"Philemon 1 | Hebrews 1-2","testament":"NT","books":["Philemon","Hebrews"]},{"day":348,"date":"02-March-2027","reading":"Hebrews 3-5","testament":"NT","books":["Hebrews"]},{"day":349,"date":"03-March-2027","reading":"Hebrews 6-8","testament":"NT","books":["Hebrews"]},{"day":350,"date":"04-March-2027","reading":"Hebrews 9-11","testament":"NT","books":["Hebrews"]},{"day":351,"date":"05-March-2027","reading":"Hebrews 12-13 | James 1","testament":"NT","books":["Hebrews","James"]},{"day":352,"date":"06-March-2027","reading":"James 2-4","testament":"NT","books":["James"]},{"day":353,"date":"07-March-2027","reading":"James 5 | 1 Peter 1-2","testament":"NT","books":["James","1 Peter"]},{"day":354,"date":"08-March-2027","reading":"1 Peter 3-5","testament":"NT","books":["1 Peter"]},{"day":355,"date":"09-March-2027","reading":"2 Peter 1-3","testament":"NT","books":["2 Peter"]},{"day":356,"date":"10-March-2027","reading":"1 John 1-3","testament":"NT","books":["1 John"]},{"day":357,"date":"11-March-2027","reading":"1 John 4-5 | 2 John 1","testament":"NT","books":["1 John","2 John"]},{"day":358,"date":"12-March-2027","reading":"3 John 1 | Jude 1 | Revelation 1","testament":"NT","books":["3 John","Jude","Revelation"]},{"day":359,"date":"13-March-2027","reading":"Revelation 2-4","testament":"NT","books":["Revelation"]},{"day":360,"date":"14-March-2027","reading":"Revelation 5-7","testament":"NT","books":["Revelation"]},{"day":361,"date":"15-March-2027","reading":"Revelation 8-10","testament":"NT","books":["Revelation"]},{"day":362,"date":"16-March-2027","reading":"Revelation 11-13","testament":"NT","books":["Revelation"]},{"day":363,"date":"17-March-2027","reading":"Revelation 14-16","testament":"NT","books":["Revelation"]},{"day":364,"date":"18-March-2027","reading":"Revelation 17-19","testament":"NT","books":["Revelation"]},{"day":365,"date":"19-March-2027","reading":"Revelation 20-22","testament":"NT","books":["Revelation"]}];
+var DATES=["20-March-2026","21-March-2026","22-March-2026","23-March-2026","24-March-2026","25-March-2026","26-March-2026","27-March-2026","28-March-2026","29-March-2026","30-March-2026","31-March-2026","01-April-2026","02-April-2026","03-April-2026","04-April-2026","05-April-2026","06-April-2026","07-April-2026","08-April-2026","09-April-2026","10-April-2026","11-April-2026","12-April-2026","13-April-2026","14-April-2026","15-April-2026","16-April-2026","17-April-2026","18-April-2026","19-April-2026","20-April-2026","21-April-2026","22-April-2026","23-April-2026","24-April-2026","25-April-2026","26-April-2026","27-April-2026","28-April-2026","29-April-2026","30-April-2026","01-May-2026","02-May-2026","03-May-2026","04-May-2026","05-May-2026","06-May-2026","07-May-2026","08-May-2026","09-May-2026","10-May-2026","11-May-2026","12-May-2026","13-May-2026","14-May-2026","15-May-2026","16-May-2026","17-May-2026","18-May-2026","19-May-2026","20-May-2026","21-May-2026","22-May-2026","23-May-2026","24-May-2026","25-May-2026","26-May-2026","27-May-2026","28-May-2026","29-May-2026","30-May-2026","31-May-2026","01-June-2026","02-June-2026","03-June-2026","04-June-2026","05-June-2026","06-June-2026","07-June-2026","08-June-2026","09-June-2026","10-June-2026","11-June-2026","12-June-2026","13-June-2026","14-June-2026","15-June-2026","16-June-2026","17-June-2026","18-June-2026","19-June-2026","20-June-2026","21-June-2026","22-June-2026","23-June-2026","24-June-2026","25-June-2026","26-June-2026","27-June-2026","28-June-2026","29-June-2026","30-June-2026","01-July-2026","02-July-2026","03-July-2026","04-July-2026","05-July-2026","06-July-2026","07-July-2026","08-July-2026","09-July-2026","10-July-2026","11-July-2026","12-July-2026","13-July-2026","14-July-2026","15-July-2026","16-July-2026","17-July-2026","18-July-2026","19-July-2026","20-July-2026","21-July-2026","22-July-2026","23-July-2026","24-July-2026","25-July-2026","26-July-2026","27-July-2026","28-July-2026","29-July-2026","30-July-2026","31-July-2026","01-August-2026","02-August-2026","03-August-2026","04-August-2026","05-August-2026","06-August-2026","07-August-2026","08-August-2026","09-August-2026","10-August-2026","11-August-2026","12-August-2026","13-August-2026","14-August-2026","15-August-2026","16-August-2026","17-August-2026","18-August-2026","19-August-2026","20-August-2026","21-August-2026","22-August-2026","23-August-2026","24-August-2026","25-August-2026","26-August-2026","27-August-2026","28-August-2026","29-August-2026","30-August-2026","31-August-2026","01-September-2026","02-September-2026","03-September-2026","04-September-2026","05-September-2026","06-September-2026","07-September-2026","08-September-2026","09-September-2026","10-September-2026","11-September-2026","12-September-2026","13-September-2026","14-September-2026","15-September-2026","16-September-2026","17-September-2026","18-September-2026","19-September-2026","20-September-2026","21-September-2026","22-September-2026","23-September-2026","24-September-2026","25-September-2026","26-September-2026","27-September-2026","28-September-2026","29-September-2026","30-September-2026","01-October-2026","02-October-2026","03-October-2026","04-October-2026","05-October-2026","06-October-2026","07-October-2026","08-October-2026","09-October-2026","10-October-2026","11-October-2026","12-October-2026","13-October-2026","14-October-2026","15-October-2026","16-October-2026","17-October-2026","18-October-2026","19-October-2026","20-October-2026","21-October-2026","22-October-2026","23-October-2026","24-October-2026","25-October-2026","26-October-2026","27-October-2026","28-October-2026","29-October-2026","30-October-2026","31-October-2026","01-November-2026","02-November-2026","03-November-2026","04-November-2026","05-November-2026","06-November-2026","07-November-2026","08-November-2026","09-November-2026","10-November-2026","11-November-2026","12-November-2026","13-November-2026","14-November-2026","15-November-2026","16-November-2026","17-November-2026","18-November-2026","19-November-2026","20-November-2026","21-November-2026","22-November-2026","23-November-2026","24-November-2026","25-November-2026","26-November-2026","27-November-2026","28-November-2026","29-November-2026","30-November-2026","01-December-2026","02-December-2026","03-December-2026","04-December-2026","05-December-2026","06-December-2026","07-December-2026","08-December-2026","09-December-2026","10-December-2026","11-December-2026","12-December-2026","13-December-2026","14-December-2026","15-December-2026","16-December-2026","17-December-2026","18-December-2026","19-December-2026","20-December-2026","21-December-2026","22-December-2026","23-December-2026","24-December-2026","25-December-2026","26-December-2026","27-December-2026","28-December-2026","29-December-2026","30-December-2026","31-December-2026","01-January-2027","02-January-2027","03-January-2027","04-January-2027","05-January-2027","06-January-2027","07-January-2027","08-January-2027","09-January-2027","10-January-2027","11-January-2027","12-January-2027","13-January-2027","14-January-2027","15-January-2027","16-January-2027","17-January-2027","18-January-2027","19-January-2027","20-January-2027","21-January-2027","22-January-2027","23-January-2027","24-January-2027","25-January-2027","26-January-2027","27-January-2027","28-January-2027","29-January-2027","30-January-2027","31-January-2027","01-February-2027","02-February-2027","03-February-2027","04-February-2027","05-February-2027","06-February-2027","07-February-2027","08-February-2027","09-February-2027","10-February-2027","11-February-2027","12-February-2027","13-February-2027","14-February-2027","15-February-2027","16-February-2027","17-February-2027","18-February-2027","19-February-2027","20-February-2027","21-February-2027","22-February-2027","23-February-2027","24-February-2027","25-February-2027","26-February-2027","27-February-2027","28-February-2027","01-March-2027","02-March-2027","03-March-2027","04-March-2027","05-March-2027","06-March-2027","07-March-2027","08-March-2027","09-March-2027","10-March-2027","11-March-2027","12-March-2027","13-March-2027","14-March-2027","15-March-2027","16-March-2027","17-March-2027","18-March-2027","19-March-2027"];
+var WTGT=[{"date":"20-March-2026","day":1,"target":86.0,"phase":1},{"date":"21-March-2026","day":2,"target":85.8,"phase":1},{"date":"22-March-2026","day":3,"target":85.6,"phase":1},{"date":"23-March-2026","day":4,"target":85.3,"phase":1},{"date":"24-March-2026","day":5,"target":85.1,"phase":1},{"date":"25-March-2026","day":6,"target":84.9,"phase":1},{"date":"26-March-2026","day":7,"target":84.7,"phase":1},{"date":"27-March-2026","day":8,"target":84.4,"phase":1},{"date":"28-March-2026","day":9,"target":84.2,"phase":1},{"date":"29-March-2026","day":10,"target":84.0,"phase":1},{"date":"30-March-2026","day":11,"target":83.8,"phase":1},{"date":"31-March-2026","day":12,"target":83.6,"phase":1},{"date":"01-April-2026","day":13,"target":83.3,"phase":1},{"date":"02-April-2026","day":14,"target":83.1,"phase":1},{"date":"03-April-2026","day":15,"target":82.9,"phase":1},{"date":"04-April-2026","day":16,"target":82.7,"phase":1},{"date":"05-April-2026","day":17,"target":82.4,"phase":1},{"date":"06-April-2026","day":18,"target":82.2,"phase":1},{"date":"07-April-2026","day":19,"target":82.0,"phase":1},{"date":"08-April-2026","day":20,"target":81.8,"phase":1},{"date":"09-April-2026","day":21,"target":81.6,"phase":1},{"date":"10-April-2026","day":22,"target":81.3,"phase":1},{"date":"11-April-2026","day":23,"target":81.1,"phase":1},{"date":"12-April-2026","day":24,"target":80.9,"phase":1},{"date":"13-April-2026","day":25,"target":80.7,"phase":1},{"date":"14-April-2026","day":26,"target":80.4,"phase":1},{"date":"15-April-2026","day":27,"target":80.2,"phase":1},{"date":"16-April-2026","day":28,"target":80.0,"phase":1},{"date":"17-April-2026","day":29,"target":79.8,"phase":1},{"date":"18-April-2026","day":30,"target":79.6,"phase":1},{"date":"19-April-2026","day":31,"target":79.3,"phase":1},{"date":"20-April-2026","day":32,"target":79.1,"phase":1},{"date":"21-April-2026","day":33,"target":78.9,"phase":1},{"date":"22-April-2026","day":34,"target":78.7,"phase":1},{"date":"23-April-2026","day":35,"target":78.4,"phase":1},{"date":"24-April-2026","day":36,"target":78.2,"phase":1},{"date":"25-April-2026","day":37,"target":78.0,"phase":1},{"date":"26-April-2026","day":38,"target":77.8,"phase":1},{"date":"27-April-2026","day":39,"target":77.6,"phase":1},{"date":"28-April-2026","day":40,"target":77.3,"phase":1},{"date":"29-April-2026","day":41,"target":77.1,"phase":1},{"date":"30-April-2026","day":42,"target":76.9,"phase":1},{"date":"01-May-2026","day":43,"target":76.7,"phase":1},{"date":"02-May-2026","day":44,"target":76.4,"phase":1},{"date":"03-May-2026","day":45,"target":76.2,"phase":1},{"date":"04-May-2026","day":46,"target":76.0,"phase":1},{"date":"05-May-2026","day":47,"target":75.8,"phase":1},{"date":"06-May-2026","day":48,"target":75.6,"phase":1},{"date":"07-May-2026","day":49,"target":75.3,"phase":1},{"date":"08-May-2026","day":50,"target":75.1,"phase":1},{"date":"09-May-2026","day":51,"target":74.9,"phase":1},{"date":"10-May-2026","day":52,"target":74.7,"phase":1},{"date":"11-May-2026","day":53,"target":74.4,"phase":1},{"date":"12-May-2026","day":54,"target":74.2,"phase":1},{"date":"13-May-2026","day":55,"target":74.0,"phase":1},{"date":"14-May-2026","day":56,"target":73.8,"phase":1},{"date":"15-May-2026","day":57,"target":73.6,"phase":1},{"date":"16-May-2026","day":58,"target":73.3,"phase":1},{"date":"17-May-2026","day":59,"target":73.1,"phase":1},{"date":"18-May-2026","day":60,"target":72.9,"phase":1},{"date":"19-May-2026","day":61,"target":72.7,"phase":1},{"date":"20-May-2026","day":62,"target":72.4,"phase":1},{"date":"21-May-2026","day":63,"target":72.2,"phase":1},{"date":"22-May-2026","day":64,"target":72.0,"phase":1},{"date":"23-May-2026","day":65,"target":71.8,"phase":1},{"date":"24-May-2026","day":66,"target":71.6,"phase":1},{"date":"25-May-2026","day":67,"target":71.3,"phase":1},{"date":"26-May-2026","day":68,"target":71.1,"phase":1},{"date":"27-May-2026","day":69,"target":70.9,"phase":1},{"date":"28-May-2026","day":70,"target":70.7,"phase":1},{"date":"29-May-2026","day":71,"target":70.4,"phase":1},{"date":"30-May-2026","day":72,"target":70.2,"phase":1},{"date":"31-May-2026","day":73,"target":70.0,"phase":1},{"date":"01-June-2026","day":74,"target":69.8,"phase":1},{"date":"02-June-2026","day":75,"target":69.6,"phase":1},{"date":"03-June-2026","day":76,"target":69.3,"phase":1},{"date":"04-June-2026","day":77,"target":69.1,"phase":1},{"date":"05-June-2026","day":78,"target":68.9,"phase":1},{"date":"06-June-2026","day":79,"target":68.7,"phase":1},{"date":"07-June-2026","day":80,"target":68.4,"phase":1},{"date":"08-June-2026","day":81,"target":68.2,"phase":1},{"date":"09-June-2026","day":82,"target":68.0,"phase":1},{"date":"10-June-2026","day":83,"target":67.8,"phase":1},{"date":"11-June-2026","day":84,"target":67.6,"phase":1},{"date":"12-June-2026","day":85,"target":67.3,"phase":1},{"date":"13-June-2026","day":86,"target":67.1,"phase":1},{"date":"14-June-2026","day":87,"target":66.9,"phase":1},{"date":"15-June-2026","day":88,"target":66.7,"phase":1},{"date":"16-June-2026","day":89,"target":66.4,"phase":1},{"date":"17-June-2026","day":90,"target":66.2,"phase":1},{"date":"18-June-2026","day":91,"target":66.0,"phase":2},{"date":"19-June-2026","day":92,"target":65.9,"phase":2},{"date":"20-June-2026","day":93,"target":65.9,"phase":2},{"date":"21-June-2026","day":94,"target":65.8,"phase":2},{"date":"22-June-2026","day":95,"target":65.7,"phase":2},{"date":"23-June-2026","day":96,"target":65.7,"phase":2},{"date":"24-June-2026","day":97,"target":65.6,"phase":2},{"date":"25-June-2026","day":98,"target":65.5,"phase":2},{"date":"26-June-2026","day":99,"target":65.5,"phase":2},{"date":"27-June-2026","day":100,"target":65.4,"phase":2},{"date":"28-June-2026","day":101,"target":65.3,"phase":2},{"date":"29-June-2026","day":102,"target":65.3,"phase":2},{"date":"30-June-2026","day":103,"target":65.2,"phase":2},{"date":"01-July-2026","day":104,"target":65.1,"phase":2},{"date":"02-July-2026","day":105,"target":65.1,"phase":2},{"date":"03-July-2026","day":106,"target":65.0,"phase":2},{"date":"04-July-2026","day":107,"target":64.9,"phase":2},{"date":"05-July-2026","day":108,"target":64.9,"phase":2},{"date":"06-July-2026","day":109,"target":64.8,"phase":2},{"date":"07-July-2026","day":110,"target":64.7,"phase":2},{"date":"08-July-2026","day":111,"target":64.7,"phase":2},{"date":"09-July-2026","day":112,"target":64.6,"phase":2},{"date":"10-July-2026","day":113,"target":64.5,"phase":2},{"date":"11-July-2026","day":114,"target":64.5,"phase":2},{"date":"12-July-2026","day":115,"target":64.4,"phase":2},{"date":"13-July-2026","day":116,"target":64.3,"phase":2},{"date":"14-July-2026","day":117,"target":64.3,"phase":2},{"date":"15-July-2026","day":118,"target":64.2,"phase":2},{"date":"16-July-2026","day":119,"target":64.1,"phase":2},{"date":"17-July-2026","day":120,"target":64.1,"phase":2},{"date":"18-July-2026","day":121,"target":64.0,"phase":2},{"date":"19-July-2026","day":122,"target":63.9,"phase":2},{"date":"20-July-2026","day":123,"target":63.9,"phase":2},{"date":"21-July-2026","day":124,"target":63.8,"phase":2},{"date":"22-July-2026","day":125,"target":63.7,"phase":2},{"date":"23-July-2026","day":126,"target":63.7,"phase":2},{"date":"24-July-2026","day":127,"target":63.6,"phase":2},{"date":"25-July-2026","day":128,"target":63.5,"phase":2},{"date":"26-July-2026","day":129,"target":63.5,"phase":2},{"date":"27-July-2026","day":130,"target":63.4,"phase":2},{"date":"28-July-2026","day":131,"target":63.3,"phase":2},{"date":"29-July-2026","day":132,"target":63.3,"phase":2},{"date":"30-July-2026","day":133,"target":63.2,"phase":2},{"date":"31-July-2026","day":134,"target":63.1,"phase":2},{"date":"01-August-2026","day":135,"target":63.1,"phase":2},{"date":"02-August-2026","day":136,"target":63.0,"phase":2},{"date":"03-August-2026","day":137,"target":62.9,"phase":2},{"date":"04-August-2026","day":138,"target":62.9,"phase":2},{"date":"05-August-2026","day":139,"target":62.8,"phase":2},{"date":"06-August-2026","day":140,"target":62.7,"phase":2},{"date":"07-August-2026","day":141,"target":62.7,"phase":2},{"date":"08-August-2026","day":142,"target":62.6,"phase":2},{"date":"09-August-2026","day":143,"target":62.5,"phase":2},{"date":"10-August-2026","day":144,"target":62.5,"phase":2},{"date":"11-August-2026","day":145,"target":62.4,"phase":2},{"date":"12-August-2026","day":146,"target":62.3,"phase":2},{"date":"13-August-2026","day":147,"target":62.3,"phase":2},{"date":"14-August-2026","day":148,"target":62.2,"phase":2},{"date":"15-August-2026","day":149,"target":62.1,"phase":2},{"date":"16-August-2026","day":150,"target":62.1,"phase":2},{"date":"17-August-2026","day":151,"target":62.0,"phase":2},{"date":"18-August-2026","day":152,"target":61.9,"phase":2},{"date":"19-August-2026","day":153,"target":61.9,"phase":2},{"date":"20-August-2026","day":154,"target":61.8,"phase":2},{"date":"21-August-2026","day":155,"target":61.7,"phase":2},{"date":"22-August-2026","day":156,"target":61.7,"phase":2},{"date":"23-August-2026","day":157,"target":61.6,"phase":2},{"date":"24-August-2026","day":158,"target":61.5,"phase":2},{"date":"25-August-2026","day":159,"target":61.5,"phase":2},{"date":"26-August-2026","day":160,"target":61.4,"phase":2},{"date":"27-August-2026","day":161,"target":61.3,"phase":2},{"date":"28-August-2026","day":162,"target":61.3,"phase":2},{"date":"29-August-2026","day":163,"target":61.2,"phase":2},{"date":"30-August-2026","day":164,"target":61.1,"phase":2},{"date":"31-August-2026","day":165,"target":61.1,"phase":2},{"date":"01-September-2026","day":166,"target":61.0,"phase":2},{"date":"02-September-2026","day":167,"target":60.9,"phase":2},{"date":"03-September-2026","day":168,"target":60.9,"phase":2},{"date":"04-September-2026","day":169,"target":60.8,"phase":2},{"date":"05-September-2026","day":170,"target":60.7,"phase":2},{"date":"06-September-2026","day":171,"target":60.7,"phase":2},{"date":"07-September-2026","day":172,"target":60.6,"phase":2},{"date":"08-September-2026","day":173,"target":60.5,"phase":2},{"date":"09-September-2026","day":174,"target":60.5,"phase":2},{"date":"10-September-2026","day":175,"target":60.4,"phase":2},{"date":"11-September-2026","day":176,"target":60.3,"phase":2},{"date":"12-September-2026","day":177,"target":60.3,"phase":2},{"date":"13-September-2026","day":178,"target":60.2,"phase":2},{"date":"14-September-2026","day":179,"target":60.1,"phase":2},{"date":"15-September-2026","day":180,"target":60.1,"phase":2},{"date":"16-September-2026","day":181,"target":60.0,"phase":3},{"date":"17-September-2026","day":182,"target":60.0,"phase":3},{"date":"18-September-2026","day":183,"target":60.0,"phase":3},{"date":"19-September-2026","day":184,"target":60.0,"phase":3},{"date":"20-September-2026","day":185,"target":60.0,"phase":3},{"date":"21-September-2026","day":186,"target":60.0,"phase":3},{"date":"22-September-2026","day":187,"target":60.0,"phase":3},{"date":"23-September-2026","day":188,"target":60.0,"phase":3},{"date":"24-September-2026","day":189,"target":60.0,"phase":3},{"date":"25-September-2026","day":190,"target":60.0,"phase":3},{"date":"26-September-2026","day":191,"target":60.0,"phase":3},{"date":"27-September-2026","day":192,"target":60.0,"phase":3},{"date":"28-September-2026","day":193,"target":60.0,"phase":3},{"date":"29-September-2026","day":194,"target":60.0,"phase":3},{"date":"30-September-2026","day":195,"target":60.0,"phase":3},{"date":"01-October-2026","day":196,"target":60.0,"phase":3},{"date":"02-October-2026","day":197,"target":60.0,"phase":3},{"date":"03-October-2026","day":198,"target":60.0,"phase":3},{"date":"04-October-2026","day":199,"target":60.0,"phase":3},{"date":"05-October-2026","day":200,"target":60.0,"phase":3},{"date":"06-October-2026","day":201,"target":60.0,"phase":3},{"date":"07-October-2026","day":202,"target":60.0,"phase":3},{"date":"08-October-2026","day":203,"target":60.0,"phase":3},{"date":"09-October-2026","day":204,"target":60.0,"phase":3},{"date":"10-October-2026","day":205,"target":60.0,"phase":3},{"date":"11-October-2026","day":206,"target":60.0,"phase":3},{"date":"12-October-2026","day":207,"target":60.0,"phase":3},{"date":"13-October-2026","day":208,"target":60.0,"phase":3},{"date":"14-October-2026","day":209,"target":60.0,"phase":3},{"date":"15-October-2026","day":210,"target":60.0,"phase":3},{"date":"16-October-2026","day":211,"target":60.0,"phase":3},{"date":"17-October-2026","day":212,"target":60.0,"phase":3},{"date":"18-October-2026","day":213,"target":60.0,"phase":3},{"date":"19-October-2026","day":214,"target":60.0,"phase":3},{"date":"20-October-2026","day":215,"target":60.0,"phase":3},{"date":"21-October-2026","day":216,"target":60.0,"phase":3},{"date":"22-October-2026","day":217,"target":60.0,"phase":3},{"date":"23-October-2026","day":218,"target":60.0,"phase":3},{"date":"24-October-2026","day":219,"target":60.0,"phase":3},{"date":"25-October-2026","day":220,"target":60.0,"phase":3},{"date":"26-October-2026","day":221,"target":60.0,"phase":3},{"date":"27-October-2026","day":222,"target":60.0,"phase":3},{"date":"28-October-2026","day":223,"target":60.0,"phase":3},{"date":"29-October-2026","day":224,"target":60.0,"phase":3},{"date":"30-October-2026","day":225,"target":60.0,"phase":3},{"date":"31-October-2026","day":226,"target":60.0,"phase":3},{"date":"01-November-2026","day":227,"target":60.0,"phase":3},{"date":"02-November-2026","day":228,"target":60.0,"phase":3},{"date":"03-November-2026","day":229,"target":60.0,"phase":3},{"date":"04-November-2026","day":230,"target":60.0,"phase":3},{"date":"05-November-2026","day":231,"target":60.0,"phase":3},{"date":"06-November-2026","day":232,"target":60.0,"phase":3},{"date":"07-November-2026","day":233,"target":60.0,"phase":3},{"date":"08-November-2026","day":234,"target":60.0,"phase":3},{"date":"09-November-2026","day":235,"target":60.0,"phase":3},{"date":"10-November-2026","day":236,"target":60.0,"phase":3},{"date":"11-November-2026","day":237,"target":60.0,"phase":3},{"date":"12-November-2026","day":238,"target":60.0,"phase":3},{"date":"13-November-2026","day":239,"target":60.0,"phase":3},{"date":"14-November-2026","day":240,"target":60.0,"phase":3},{"date":"15-November-2026","day":241,"target":60.0,"phase":3},{"date":"16-November-2026","day":242,"target":60.0,"phase":3},{"date":"17-November-2026","day":243,"target":60.0,"phase":3},{"date":"18-November-2026","day":244,"target":60.0,"phase":3},{"date":"19-November-2026","day":245,"target":60.0,"phase":3},{"date":"20-November-2026","day":246,"target":60.0,"phase":3},{"date":"21-November-2026","day":247,"target":60.0,"phase":3},{"date":"22-November-2026","day":248,"target":60.0,"phase":3},{"date":"23-November-2026","day":249,"target":60.0,"phase":3},{"date":"24-November-2026","day":250,"target":60.0,"phase":3},{"date":"25-November-2026","day":251,"target":60.0,"phase":3},{"date":"26-November-2026","day":252,"target":60.0,"phase":3},{"date":"27-November-2026","day":253,"target":60.0,"phase":3},{"date":"28-November-2026","day":254,"target":60.0,"phase":3},{"date":"29-November-2026","day":255,"target":60.0,"phase":3},{"date":"30-November-2026","day":256,"target":60.0,"phase":3},{"date":"01-December-2026","day":257,"target":60.0,"phase":3},{"date":"02-December-2026","day":258,"target":60.0,"phase":3},{"date":"03-December-2026","day":259,"target":60.0,"phase":3},{"date":"04-December-2026","day":260,"target":60.0,"phase":3},{"date":"05-December-2026","day":261,"target":60.0,"phase":3},{"date":"06-December-2026","day":262,"target":60.0,"phase":3},{"date":"07-December-2026","day":263,"target":60.0,"phase":3},{"date":"08-December-2026","day":264,"target":60.0,"phase":3},{"date":"09-December-2026","day":265,"target":60.0,"phase":3},{"date":"10-December-2026","day":266,"target":60.0,"phase":3},{"date":"11-December-2026","day":267,"target":60.0,"phase":3},{"date":"12-December-2026","day":268,"target":60.0,"phase":3},{"date":"13-December-2026","day":269,"target":60.0,"phase":3},{"date":"14-December-2026","day":270,"target":60.0,"phase":3},{"date":"15-December-2026","day":271,"target":60.0,"phase":3},{"date":"16-December-2026","day":272,"target":60.0,"phase":3},{"date":"17-December-2026","day":273,"target":60.0,"phase":3},{"date":"18-December-2026","day":274,"target":60.0,"phase":3},{"date":"19-December-2026","day":275,"target":60.0,"phase":3},{"date":"20-December-2026","day":276,"target":60.0,"phase":3},{"date":"21-December-2026","day":277,"target":60.0,"phase":3},{"date":"22-December-2026","day":278,"target":60.0,"phase":3},{"date":"23-December-2026","day":279,"target":60.0,"phase":3},{"date":"24-December-2026","day":280,"target":60.0,"phase":3},{"date":"25-December-2026","day":281,"target":60.0,"phase":3},{"date":"26-December-2026","day":282,"target":60.0,"phase":3},{"date":"27-December-2026","day":283,"target":60.0,"phase":3},{"date":"28-December-2026","day":284,"target":60.0,"phase":3},{"date":"29-December-2026","day":285,"target":60.0,"phase":3},{"date":"30-December-2026","day":286,"target":60.0,"phase":3},{"date":"31-December-2026","day":287,"target":60.0,"phase":3},{"date":"01-January-2027","day":288,"target":60.0,"phase":3},{"date":"02-January-2027","day":289,"target":60.0,"phase":3},{"date":"03-January-2027","day":290,"target":60.0,"phase":3},{"date":"04-January-2027","day":291,"target":60.0,"phase":3},{"date":"05-January-2027","day":292,"target":60.0,"phase":3},{"date":"06-January-2027","day":293,"target":60.0,"phase":3},{"date":"07-January-2027","day":294,"target":60.0,"phase":3},{"date":"08-January-2027","day":295,"target":60.0,"phase":3},{"date":"09-January-2027","day":296,"target":60.0,"phase":3},{"date":"10-January-2027","day":297,"target":60.0,"phase":3},{"date":"11-January-2027","day":298,"target":60.0,"phase":3},{"date":"12-January-2027","day":299,"target":60.0,"phase":3},{"date":"13-January-2027","day":300,"target":60.0,"phase":3},{"date":"14-January-2027","day":301,"target":60.0,"phase":3},{"date":"15-January-2027","day":302,"target":60.0,"phase":3},{"date":"16-January-2027","day":303,"target":60.0,"phase":3},{"date":"17-January-2027","day":304,"target":60.0,"phase":3},{"date":"18-January-2027","day":305,"target":60.0,"phase":3},{"date":"19-January-2027","day":306,"target":60.0,"phase":3},{"date":"20-January-2027","day":307,"target":60.0,"phase":3},{"date":"21-January-2027","day":308,"target":60.0,"phase":3},{"date":"22-January-2027","day":309,"target":60.0,"phase":3},{"date":"23-January-2027","day":310,"target":60.0,"phase":3},{"date":"24-January-2027","day":311,"target":60.0,"phase":3},{"date":"25-January-2027","day":312,"target":60.0,"phase":3},{"date":"26-January-2027","day":313,"target":60.0,"phase":3},{"date":"27-January-2027","day":314,"target":60.0,"phase":3},{"date":"28-January-2027","day":315,"target":60.0,"phase":3},{"date":"29-January-2027","day":316,"target":60.0,"phase":3},{"date":"30-January-2027","day":317,"target":60.0,"phase":3},{"date":"31-January-2027","day":318,"target":60.0,"phase":3},{"date":"01-February-2027","day":319,"target":60.0,"phase":3},{"date":"02-February-2027","day":320,"target":60.0,"phase":3},{"date":"03-February-2027","day":321,"target":60.0,"phase":3},{"date":"04-February-2027","day":322,"target":60.0,"phase":3},{"date":"05-February-2027","day":323,"target":60.0,"phase":3},{"date":"06-February-2027","day":324,"target":60.0,"phase":3},{"date":"07-February-2027","day":325,"target":60.0,"phase":3},{"date":"08-February-2027","day":326,"target":60.0,"phase":3},{"date":"09-February-2027","day":327,"target":60.0,"phase":3},{"date":"10-February-2027","day":328,"target":60.0,"phase":3},{"date":"11-February-2027","day":329,"target":60.0,"phase":3},{"date":"12-February-2027","day":330,"target":60.0,"phase":3},{"date":"13-February-2027","day":331,"target":60.0,"phase":3},{"date":"14-February-2027","day":332,"target":60.0,"phase":3},{"date":"15-February-2027","day":333,"target":60.0,"phase":3},{"date":"16-February-2027","day":334,"target":60.0,"phase":3},{"date":"17-February-2027","day":335,"target":60.0,"phase":3},{"date":"18-February-2027","day":336,"target":60.0,"phase":3},{"date":"19-February-2027","day":337,"target":60.0,"phase":3},{"date":"20-February-2027","day":338,"target":60.0,"phase":3},{"date":"21-February-2027","day":339,"target":60.0,"phase":3},{"date":"22-February-2027","day":340,"target":60.0,"phase":3},{"date":"23-February-2027","day":341,"target":60.0,"phase":3},{"date":"24-February-2027","day":342,"target":60.0,"phase":3},{"date":"25-February-2027","day":343,"target":60.0,"phase":3},{"date":"26-February-2027","day":344,"target":60.0,"phase":3},{"date":"27-February-2027","day":345,"target":60.0,"phase":3},{"date":"28-February-2027","day":346,"target":60.0,"phase":3},{"date":"01-March-2027","day":347,"target":60.0,"phase":3},{"date":"02-March-2027","day":348,"target":60.0,"phase":3},{"date":"03-March-2027","day":349,"target":60.0,"phase":3},{"date":"04-March-2027","day":350,"target":60.0,"phase":3},{"date":"05-March-2027","day":351,"target":60.0,"phase":3},{"date":"06-March-2027","day":352,"target":60.0,"phase":3},{"date":"07-March-2027","day":353,"target":60.0,"phase":3},{"date":"08-March-2027","day":354,"target":60.0,"phase":3},{"date":"09-March-2027","day":355,"target":60.0,"phase":3},{"date":"10-March-2027","day":356,"target":60.0,"phase":3},{"date":"11-March-2027","day":357,"target":60.0,"phase":3},{"date":"12-March-2027","day":358,"target":60.0,"phase":3},{"date":"13-March-2027","day":359,"target":60.0,"phase":3},{"date":"14-March-2027","day":360,"target":60.0,"phase":3},{"date":"15-March-2027","day":361,"target":60.0,"phase":3},{"date":"16-March-2027","day":362,"target":60.0,"phase":3},{"date":"17-March-2027","day":363,"target":60.0,"phase":3},{"date":"18-March-2027","day":364,"target":60.0,"phase":3},{"date":"19-March-2027","day":365,"target":60.0,"phase":3}];
+
+// ── Helpers ───────────────────────────────────────────────────────────────
+var START_D=new Date('2026-03-20T00:00:00');
+function getDN(){
+  var ms=new Date()-START_D;
+  var d=Math.floor(ms/86400000)+1;
+  return Math.max(1,Math.min(365,d));
+}
+function todayStr(){return DATES[Math.min(getDN()-1,364)];}
+function lsGet(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null;}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function el(id){return document.getElementById(id);}
+function qsa(sel){return Array.prototype.slice.call(document.querySelectorAll(sel));}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+var DATA=lsGet('joel_v4')||{daily:{},bible:{},weight:{},weekly:{}};
+function save(){lsSet('joel_v4',DATA);}
+
+// ── Nav ───────────────────────────────────────────────────────────────────
+var NAV=[
+  {sec:'Overview'},
+  {id:'dashboard',ico:'fa-house',lbl:'Dashboard'},
+  {sec:'Health & Fitness'},
+  {id:'daily',ico:'fa-calendar-check',lbl:'Daily Tracker'},
+  {id:'workout',ico:'fa-dumbbell',lbl:'Workout Plan'},
+  {id:'diet',ico:'fa-utensils',lbl:'Diet Plan'},
+  {id:'weight',ico:'fa-weight-scale',lbl:'Weight Tracker'},
+  {id:'hair',ico:'fa-hand-sparkles',lbl:'Hair Restoration'},
+  {id:'hm',ico:'fa-brain',lbl:'Healthy Mind'},
+  {sec:'Career & Study'},
+  {id:'career',ico:'fa-laptop-code',lbl:'Career Roadmap'},
+  {id:'mca',ico:'fa-graduation-cap',lbl:'MCA Study Plan'},
+  {sec:'Spirit & Review'},
+  {id:'bible',ico:'fa-book-open',lbl:'Bible Reading'},
+  {id:'spiritual',ico:'fa-cross',lbl:'Spiritual Tracker'},
+  {id:'weekly',ico:'fa-chart-bar',lbl:'Weekly Review'},
+  {id:'motivation',ico:'fa-fire',lbl:'Motivation Board'},
+];
+var PTITLES={
+  dashboard:'Dashboard',daily:'Daily Tracker',career:'Career Roadmap',
+  diet:'Diet Plan',workout:'Workout Plan',weight:'Weight Tracker',
+  mca:'MCA Study Plan',bible:'Bible Reading Plan',hm:'Healthy Mind',
+  hair:'Hair Restoration',weekly:'Weekly Review',spiritual:'Spiritual Tracker',
+  motivation:'Motivation Board'
+};
+
+function buildSidebar(active){
+  var nav=el('sbnav');
+  if(!nav){return;}
+  var html='';
+  for(var i=0;i<NAV.length;i++){
+    var item=NAV[i];
+    if(item.sec){
+      html+='<div class="sb-sec">'+esc(item.sec)+'</div>';
+    } else {
+      html+='<div class="sb-a'+(active===item.id?' act':'')+'" onclick="goto(''+item.id+'')">'
+        +'<span class="ic"><i class="fas '+item.ico+'"></i></span>'+esc(item.lbl)+'</div>';
+    }
+  }
+  nav.innerHTML=html;
+  var dn=getDN();
+  var sd=el('sbday'); if(sd) sd.textContent='Day '+dn+' of 365';
+  var td=el('tbday'); if(td) td.textContent='Day '+dn;
+}
+
+// ── Sidebar toggle ─────────────────────────────────────────────────────────
+var sidebarOpen=true;
+function toggleSidebar(){
+  var sb=el('sb'); var mn=el('main'); var tb=el('tb');
+  if(window.innerWidth<=768){
+    sb.classList.toggle('open');
+  } else {
+    sidebarOpen=!sidebarOpen;
+    if(sidebarOpen){
+      sb.classList.remove('hide');
+      mn.classList.remove('full');
+      tb.classList.remove('full');
+    } else {
+      sb.classList.add('hide');
+      mn.classList.add('full');
+      tb.classList.add('full');
+    }
+  }
+}
+
+// ── Router ─────────────────────────────────────────────────────────────────
+var curPage='';
+function goto(page){
+  curPage=page;
+  var ttl=el('tb-ttl'); if(ttl) ttl.textContent=PTITLES[page]||page;
+  buildSidebar(page);
+  if(window.innerWidth<=768){
+    var sb=el('sb'); if(sb) sb.classList.remove('open');
+  }
+  renderPage(page);
+  window.scrollTo(0,0);
+}
+
+function renderPage(page){
+  var main=el('main');
+  if(!main){return;}
+  var div=document.createElement('div');
+  div.className='pg';
+  try{
+    if(page==='dashboard') div.innerHTML=pgDashboard();
+    else if(page==='daily') div.innerHTML=pgDaily();
+    else if(page==='career') div.innerHTML=pgCareer();
+    else if(page==='diet') div.innerHTML=pgDiet();
+    else if(page==='workout') div.innerHTML=pgWorkout();
+    else if(page==='weight') div.innerHTML=pgWeight();
+    else if(page==='mca') div.innerHTML=pgMCA();
+    else if(page==='bible') div.innerHTML=pgBible();
+    else if(page==='hm') div.innerHTML=pgHM();
+    else if(page==='hair') div.innerHTML=pgHair();
+    else if(page==='weekly') div.innerHTML=pgWeekly();
+    else if(page==='spiritual') div.innerHTML=pgSpiritual();
+    else if(page==='motivation') div.innerHTML=pgMotivation();
+    else div.innerHTML='<div style="padding:40px;color:var(--mut)">Page not found</div>';
+  } catch(e){
+    div.innerHTML='<div style="padding:40px;color:var(--red)">Error: '+esc(e.message)+'</div>';
+  }
+  main.innerHTML='';
+  main.appendChild(div);
+  setTimeout(function(){wireEvents(page);},0);
+}
+
+function wireEvents(page){
+  qsa('.gp').forEach(function(el){
+    el.addEventListener('click',function(){goto(this.dataset.p);}.bind(el));
+  });
+  if(page==='daily') wireDailyEvt();
+  if(page==='weight') wireWeightEvt();
+  if(page==='bible'||page==='spiritual') wireBibleEvt();
+  if(page==='weekly') wireWeeklyEvt();
+}
+
+// ── Hero builder ──────────────────────────────────────────────────────────
+function hero(eyebrow,title,sub,img,stats,minh){
+  minh=minh||'190px';
+  return '<div class="hero" style="min-height:'+minh+'">'
+    +'<div class="hbg" style="background-image:url(''+img+'')"></div>'
+    +'<div class="hov"></div>'
+    +'<div class="hc">'
+    +'<div class="hey">'+eyebrow+'</div>'
+    +'<div class="hh">'+title+'</div>'
+    +(sub?'<div class="hsub">'+sub+'</div>':'')
+    +(stats?'<div class="hstats">'+stats+'</div>':'')
+    +'</div></div>';
+}
+function hst(v,l){return '<div><div class="hsv">'+v+'</div><div class="hsl">'+l+'</div></div>';}
+
+// ── DAILY TASKS ───────────────────────────────────────────────────────────
+var TASKS=[
+  {k:'wake',l:'Wake 6 AM',i:'fa-sun',c:'var(--gold)'},
+  {k:'workout',l:'Walk 60 min',i:'fa-person-walking',c:'var(--green)'},
+  {k:'diet',l:'Diet Control',i:'fa-apple-whole',c:'var(--amber)'},
+  {k:'nosugar',l:'No Sugar',i:'fa-ban',c:'var(--red)'},
+  {k:'tea',l:'Max 1 Tea',i:'fa-mug-hot',c:'var(--blue)'},
+  {k:'hm',l:'Healthy Mind',i:'fa-brain',c:'var(--violet)'},
+  {k:'career',l:'Career 1hr',i:'fa-laptop-code',c:'var(--blue)'},
+  {k:'mca',l:'MCA 30min',i:'fa-graduation-cap',c:'var(--violet)'},
+  {k:'bible',l:'Bible Read',i:'fa-book-open',c:'var(--gold)'},
+  {k:'sleep',l:'Sleep 10:30',i:'fa-moon',c:'var(--mut)'},
+  {k:'water',l:'3L Water',i:'fa-droplet',c:'var(--blue)'},
+];
+function taskScore(date){
+  var d=DATA.daily[date]||{};
+  return TASKS.filter(function(t){return d[t.k];}).length;
+}
+
+// ══════════════════════════════════════════════════════════════════════════
+// DASHBOARD
+// ══════════════════════════════════════════════════════════════════════════
+function pgDashboard(){
+  var dn=getDN(); var today=todayStr();
+  var done=taskScore(today); var pct=Math.round(done/TASKS.length*100);
+  var d=DATA.daily[today]||{};
+  var stats=hst(dn,'Day')+hst(done+'/'+TASKS.length,'Today')+hst(pct+'%','Score')+hst('365','Total');
+
+  var tcHtml='';
+  for(var i=0;i<TASKS.length;i++){
+    var t=TASKS[i]; var on=!!d[t.k];
+    tcHtml+='<div class="tci'+(on?' dn':'')+'" data-date="'+today+'" data-key="'+t.k+'" onclick="toggleTask(this)">'
+      +'<i class="fas '+t.i+'" style="color:'+(on?'var(--green)':t.c)+';font-size:.85rem;flex-shrink:0"></i>'
+      +'<span class="tlbl" style="font-family:'Rajdhani';font-weight:700;font-size:.78rem;flex:1">'+t.l+'</span>'
+      +(on?'<i class="fas fa-check-circle" style="color:var(--green);font-size:.75rem"></i>':'')
+      +'</div>';
+  }
+
+  var PAGES=[
+    {id:'daily',ico:'fa-calendar-check',t:'Daily Tracker',d:'365-day log',
+      img:'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=500&q=75',p:Math.round(dn/365*100)},
+    {id:'career',ico:'fa-laptop-code',t:'Career Roadmap',d:'Manual &#x2192; Automation QA',
+      img:'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=500&q=75',p:20},
+    {id:'diet',ico:'fa-utensils',t:'Diet Plan',d:'Controlled Indian diet',
+      img:'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=500&q=75',p:pct},
+    {id:'workout',ico:'fa-dumbbell',t:'Workout Plan',d:'86kg &#x2192; 66kg in 90 days',
+      img:'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=500&q=75',p:Math.round(Math.min(dn,90)/90*100)},
+    {id:'weight',ico:'fa-weight-scale',t:'Weight Tracker',d:'3-phase journey',
+      img:'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=500&q=75',p:30},
+    {id:'mca',ico:'fa-graduation-cap',t:'MCA Study Plan',d:'Sem 1 &#x00B7; Exam June 2026',
+      img:'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=500&q=75',p:15},
+    {id:'bible',ico:'fa-book-open',t:'Bible Reading',d:'1,189 chapters &#x00B7; 365 days',
+      img:'https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=500&q=75',p:Math.round(dn/365*100)},
+    {id:'hair',ico:'fa-hand-sparkles',t:'Hair Restoration',d:'Natural oil & food plan',
+      img:'https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?w=500&q=75',p:10},
+    {id:'hm',ico:'fa-brain',t:'Healthy Mind',d:'Trigger-response system',
+      img:'https://images.unsplash.com/photo-1545389336-cf090694435e?w=500&q=75',p:pct},
+    {id:'motivation',ico:'fa-fire',t:'Motivation Board',d:'Your WHY & power quotes',
+      img:'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=500&q=75',p:100},
+    {id:'weekly',ico:'fa-chart-bar',t:'Weekly Review',d:'52-week reflection',
+      img:'https://images.unsplash.com/photo-1606761568499-6d2451b23c66?w=500&q=75',p:Math.round(dn/365*100)},
+    {id:'spiritual',ico:'fa-cross',t:'Spiritual Tracker',d:'Prayer & reflection log',
+      img:'https://images.unsplash.com/photo-1518021964703-4b2030f03085?w=500&q=75',p:pct},
+  ];
+  var cards='';
+  for(var i=0;i<PAGES.length;i++){
+    var pg=PAGES[i];
+    cards+='<div class="card gp" data-p="'+pg.id+'">'
+      +'<img src="'+pg.img+'" alt="'+pg.t+'" loading="lazy">'
+      +'<div class="cb">'
+      +'<div class="cico"><i class="fas '+pg.ico+'" style="color:var(--gold)"></i></div>'
+      +'<div class="ct">'+pg.t+'</div>'
+      +'<div class="cd">'+pg.d+'</div>'
+      +'<div class="pbar"><div class="pfill" style="width:'+pg.p+'%"></div></div>'
+      +'<div style="font-size:.68rem;color:var(--mut);margin-top:4px;font-family:'Rajdhani'">'+pg.p+'% complete</div>'
+      +'</div></div>';
+  }
+
+  var pbarCol=pct>=80?'var(--green)':pct>=50?'var(--amber)':'var(--red)';
+  return hero('Day '+dn+' of 365','Joel's <span>Master</span><br>Execution System',
+    'Every day is a brick. Every discipline is a wall. Build your castle.',
+    'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=1400&q=80',stats,'260px')
+  +'<div style="padding:18px 28px 0">'
+  +'<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:4px">'
+  +'<div><div style="font-family:'Cinzel',serif;color:var(--gold);font-size:.95rem">Today's Checklist</div>'
+  +'<div style="font-size:.72rem;color:var(--mut);margin-top:2px">'+today+'</div></div>'
+  +'<div style="display:flex;align-items:center;gap:8px">'
+  +'<div style="width:140px;height:6px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden">'
+  +'<div style="width:'+pct+'%;height:100%;background:'+pbarCol+';border-radius:3px;transition:width .8s ease"></div>'
+  +'</div><span style="font-family:'Rajdhani';font-weight:700;color:var(--gold);font-size:.82rem">'+pct+'%</span>'
+  +'</div></div>'
+  +'<div class="tcg" id="tcgrid">'+tcHtml+'</div>'
+  +'</div>'
+  +'<div class="divg" style="margin-top:20px"></div>'
+  +'<div style="padding:12px 28px 4px;font-family:'Cinzel',serif;color:var(--gold);font-size:.9rem">All Sections</div>'
+  +'<div class="cgrid">'+cards+'</div>';
+}
+
+function toggleTask(elem){
+  var date=elem.dataset.date; var key=elem.dataset.key;
+  if(!DATA.daily[date]) DATA.daily[date]={};
+  DATA.daily[date][key]=!DATA.daily[date][key];
+  save();
+  renderPage('dashboard');
+}
+
+// ══════════════════════════════════════════════════════════════════════════
+// DAILY TRACKER
+// ══════════════════════════════════════════════════════════════════════════
+var DW=0;
+function pgDaily(){
+  var dn=getDN(); var tw=Math.ceil(365/7); var today=todayStr();
+  var ws=DW*7; var wdates=DATES.slice(ws,ws+7);
+  var thCbs=''; for(var i=0;i<TASKS.length;i++) thCbs+='<th>'+TASKS[i].l.split(' ')[0]+'</th>';
+  var rows='';
+  for(var i=0;i<wdates.length;i++){
+    var date=wdates[i]; var d=DATA.daily[date]||{}; var isT=(date===today);
+    var sc=taskScore(date); var scC=sc>=8?'var(--green)':sc>=5?'var(--amber)':'var(--red)';
+    var cbs='';
+    for(var j=0;j<TASKS.length;j++){
+      var t=TASKS[j]; var on=!!d[t.k];
+      cbs+='<td class="cbw"><div class="ck'+(on?' on':'')+'" data-date="'+date+'" data-key="'+t.k+'">&#10003;</div></td>';
+    }
+    rows+='<tr style="'+(isT?'background:rgba(245,166,35,.05);outline:1px solid rgba(245,166,35,.18)':'')+'">'
+      +'<td style="font-family:'Rajdhani';font-weight:700;white-space:nowrap;font-size:.78rem;color:'+(isT?'var(--gold)':'var(--txt)')+'">'+date+'</td>'
+      +cbs
+      +'<td><span style="font-family:'Cinzel',serif;color:'+scC+';font-weight:700;font-size:.82rem">'+sc+'/'+TASKS.length+'</span></td>'
+      +'<td><input class="inp dnote" data-date="'+date+'" style="min-width:120px" placeholder="Note…" value="'+esc(d.note||'')+'"></td>'
+      +'</tr>';
+  }
+  return hero('Track Every Day','Daily <span>Discipline</span> Tracker','',
+    'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=1200&q=80','','150px')
+  +'<div style="padding:14px 28px;display:flex;align-items:center;gap:9px;flex-wrap:wrap">'
+  +'<button class="pgb" onclick="DW=0;goto('daily')" '+(DW===0?'disabled':'')+'>&#171;</button>'
+  +'<button class="pgb" onclick="DW=Math.max(0,DW-1);goto('daily')" '+(DW===0?'disabled':'')+'>&#8249; Prev</button>'
+  +'<span style="font-family:'Cinzel',serif;color:var(--gold);font-size:.85rem">Week '+(DW+1)+' of '+tw+'</span>'
+  +'<button class="pgb" onclick="DW=Math.min('+(tw-1)+',DW+1);goto('daily')" '+(DW>=tw-1?'disabled':'')+'>Next &#8250;</button>'
+  +'<button class="pgb" onclick="DW=Math.floor(('+(dn-1)+')/7);goto('daily')" style="margin-left:auto;background:var(--gold2);color:#000;border-color:var(--gold)">&#128205; Today</button>'
+  +'</div>'
+  +'<div class="twrap"><table><thead><tr><th>Date</th>'+thCbs+'<th>Score</th><th>Notes</th></tr></thead>'
+  +'<tbody>'+rows+'</tbody></table></div>';
+}
+
+function wireDailyEvt(){
+  qsa('.ck').forEach(function(elem){
+    elem.addEventListener('click',function(){
+      var date=this.dataset.date; var key=this.dataset.key;
+      if(!DATA.daily[date]) DATA.daily[date]={};
+      DATA.daily[date][key]=!DATA.daily[date][key];
+      save();
+      this.classList.toggle('on');
+      var row=this.closest('tr');
+      if(row){
+        var sc=taskScore(date);
+        var scEl=row.querySelector('[style*="Cinzel"]');
+        if(scEl){
+          scEl.textContent=sc+'/'+TASKS.length;
+          scEl.style.color=sc>=8?'var(--green)':sc>=5?'var(--amber)':'var(--red)';
+        }
+      }
+    }.bind(elem));
+  });
+  qsa('.dnote').forEach(function(elem){
+    elem.addEventListener('blur',function(){
+      var date=this.dataset.date;
+      if(!DATA.daily[date]) DATA.daily[date]={};
+      DATA.daily[date].note=this.value; save();
+    }.bind(elem));
+  });
+}
+
+// ══════════════════════════════════════════════════════════════════════════
+// CAREER ROADMAP
+// ══════════════════════════════════════════════════════════════════════════
+function pgCareer(){
+  var phases=[
+    {c:'var(--blue)',i:'fa-shield-halved',ph:'Current Role',ti:'Mar&#x2013;Jun 2026',
+     top:'Advanced test cases (BVA, EP, Decision Table) &bull; Jira bug reports &bull; Test Plan writing &bull; API basics with Postman &bull; SQL for data validation &bull; Agile/Scrum ceremonies',
+     tools:['Jira','MySQL','Postman','Confluence'],out:'Expert manual testing &bull; SQL skills &bull; API testing'},
+    {c:'var(--gold)',i:'fa-java',ph:'Phase 1',ti:'Jul&#x2013;Aug 2026',
+     top:'Java: OOP, classes, inheritance, polymorphism &bull; Collections, exception handling &bull; File I/O &bull; 50+ HackerRank exercises',
+     tools:['Java','IntelliJ IDEA','HackerRank'],out:'Strong Java coding foundation ready for Selenium'},
+    {c:'var(--green)',i:'fa-robot',ph:'Phase 2',ti:'Sep&#x2013;Oct 2026',
+     top:'Selenium WebDriver &bull; Page Object Model (POM) &bull; TestNG: annotations, parallel &bull; Data-driven testing &bull; Cross-browser testing',
+     tools:['Selenium','TestNG','Maven'],out:'Complete UI automation suite &bull; GitHub portfolio'},
+    {c:'var(--violet)',i:'fa-code-branch',ph:'Phase 3',ti:'Nov&#x2013;Dec 2026',
+     top:'REST Assured API automation &bull; Hybrid framework &bull; BDD Cucumber + Gherkin &bull; Allure Reports &bull; Jenkins CI/CD pipeline',
+     tools:['REST Assured','Cucumber','Jenkins','Allure'],out:'Hybrid framework &bull; CI pipeline live'},
+    {c:'var(--red)',i:'fa-trophy',ph:'Phase 4',ti:'Jan&#x2013;Feb 2027',
+     top:'Resume tailoring &bull; Mock technical interviews &bull; LinkedIn + Naukri update &bull; Whiteboard testing scenarios &bull; Salary negotiation',
+     tools:['LinkedIn','Naukri'],out:'&#x1F3C6; Job Switch! 40&#x2013;60% salary hike'},
+  ];
+  var tl='';
+  for(var i=0;i<phases.length;i++){
+    var p=phases[i]; var tags='';
+    for(var j=0;j<p.tools.length;j++) tags+='<span style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:2px 8px;font-size:.68rem;color:var(--mut);font-family:'Rajdhani'">'+p.tools[j]+'</span>';
+    tl+='<div class="tli">'
+      +'<div class="tlico" style="color:'+p.c+';background:'+p.c.replace(')','')+', .15);border-color:'+p.c+'"><i class="fas '+p.i+'"></i></div>'
+      +'<div class="tlb">'
+      +'<div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:6px">'
+      +'<span style="font-family:'Cinzel',serif;color:'+p.c+';font-size:.92rem;font-weight:700">'+p.ph+'</span>'
+      +'<span class="bdg bg">'+p.ti+'</span></div>'
+      +'<div style="font-size:.8rem;color:var(--txt);line-height:1.7;margin-bottom:8px">'+p.top+'</div>'
+      +'<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px">'+tags+'</div>'
+      +'<div style="font-size:.78rem;color:var(--green)"><i class="fas fa-star" style="margin-right:5px"></i>'+p.out+'</div>'
+      +'</div></div>';
+  }
+  var months=[
+    ['Jul 2026','Java OOP + basics, HackerRank 50 exercises','1.5 hrs/day'],
+    ['Aug 2026','Selenium setup, first script, browser interactions','1.5 hrs/day'],
+    ['Sep 2026','POM, TestNG, data-driven, cross-browser','2 hrs/day'],
+    ['Oct 2026','Framework polish, GitHub portfolio upload','2 hrs/day'],
+    ['Nov 2026','REST Assured, hybrid framework, Cucumber','2 hrs/day'],
+    ['Dec 2026','Jenkins CI, Allure reports, framework final','2 hrs/day'],
+    ['Jan 2027','Mock interviews, resume, LinkedIn, apply to companies','2.5 hrs/day'],
+    ['Feb 2027','Interview rounds, offer negotiation, Job Switch &#x2705;','—'],
+  ];
+  var mr='';
+  for(var i=0;i<months.length;i++){
+    var m=months[i];
+    mr+='<tr><td style="font-family:'Cinzel',serif;color:var(--gold);white-space:nowrap">'+m[0]+'</td>'
+      +'<td style="font-size:.78rem">'+m[1]+'</td>'
+      +'<td><span class="bdg bgb">'+m[2]+'</span></td></tr>';
+  }
+  return hero('Manual QA &#x2192; Automation Engineer','Career <span>Roadmap</span>',
+    'Automation learning starts July 2026. Target job switch: February 2027.',
+    'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&q=80','','150px')
+  +'<div class="tl">'+tl+'</div>'
+  +'<div class="sh"><h2>Monthly Learning Plan</h2></div>'
+  +'<div class="twrap"><table><thead><tr><th>Month</th><th>Tasks</th><th>Daily Hours</th></tr></thead><tbody>'+mr+'</tbody></table></div>';
+}
+
+// ══════════════════════════════════════════════════════════════════════════
+// DIET PLAN
+// ══════════════════════════════════════════════════════════════════════════
+function pgDiet(){
+  var meals=[
+    {t:'5:45 AM',n:'Pre-Workout Fuel',img:'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&q=75',
+     i:'Warm lemon water (500ml)
+Soaked almonds (5-6)
+1 banana',cal:'250 kcal',c:'var(--gold)'},
+    {t:'7:30 AM',n:'Breakfast',img:'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=500&q=75',
+     i:'2 idly with sambar
+OR 2 wheat dosa (less oil)
+OR oats upma with vegetables',cal:'350 kcal',c:'var(--green)'},
+    {t:'10:30 AM',n:'Mid-Morning Snack',img:'https://images.unsplash.com/photo-1619566636858-adf3ef46400b?w=500&q=75',
+     i:'Seasonal fruits (1 bowl)
+OR cucumber/carrot sticks
++ 1 glass water',cal:'150 kcal',c:'var(--amber)'},
+    {t:'1:00 PM',n:'Lunch (Main Meal)',img:'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=500&q=75',
+     i:'1 cup rice (small)
+2 vegetable curries + dal
+Curd / raita + salad
+STOP at 80% full!',cal:'450 kcal',c:'var(--blue)'},
+    {t:'4:00 PM',n:'Evening Snack',img:'https://images.unsplash.com/photo-1567918985670-47b3e76c4ec3?w=500&q=75',
+     i:'Groundnuts / boiled chana
+OR seasonal fruits
++ Green tea (no sugar)',cal:'200 kcal',c:'var(--violet)'},
+    {t:'7:00 PM',n:'Dinner (Light/Skip)',img:'https://images.unsplash.com/photo-1529564879024-c54e7c2dd0e5?w=500&q=75',
+     i:'BEST: Skip dinner
+OR fruits only (papaya/watermelon)
+OR soup + 1 chapati
++ 2 glasses water',cal:'0-200 kcal',c:'var(--red)'},
+  ];
+  var mc='';
+  for(var i=0;i<meals.length;i++){
+    var m=meals[i];
+    mc+='<div class="mc">'
+      +'<img src="'+m.img+'" alt="'+m.n+'" loading="lazy">'
+      +'<div class="mcb"><div class="mct" style="color:'+m.c+'">'+m.t+'</div>'
+      +'<div class="mcn">'+m.n+'</div>'
+      +'<div class="mci">'+m.i+'</div>'
+      +'<div class="calb"><i class="fas fa-fire-flame-curved"></i> '+m.cal+'</div>'
+      +'</div></div>';
+  }
+  var avoid=[
+    {e:'&#x1F36C;',n:'Sugar & Sweets',d:'White sugar, chocolates, biscuits, cakes, ice cream'},
+    {e:'&#x1F35F;',n:'Fried Foods',d:'Vada, bajji, samosa, chips, fried chicken'},
+    {e:'&#x1F35E;',n:'Refined Carbs',d:'White bread, maida items, instant noodles, pizza'},
+    {e:'&#x1F964;',n:'Sugary Drinks',d:'Soft drinks, packaged juices, energy drinks, alcohol'},
+    {e:'&#x1F319;',n:'Late Night Food',d:'Any solid food after 8 PM — disturbs fat burn'},
+    {e:'&#x2615;',n:'Excess Tea/Coffee',d:'More than 1 cup/day — cortisol spike, disrupts sleep'},
+  ];
+  var av='';
+  for(var i=0;i<avoid.length;i++){
+    var a=avoid[i];
+    av+='<div class="fc" style="border-color:rgba(239,68,68,.2)">'
+      +'<div style="font-size:1.5rem;margin-bottom:6px">'+a.e+'</div>'
+      +'<div style="font-family:'Rajdhani';font-weight:700;color:var(--red);margin-bottom:3px">'+a.n+'</div>'
+      +'<div style="font-size:.75rem;color:var(--mut);line-height:1.5">'+a.d+'</div>'
+      +'</div>';
+  }
+  return hero('Controlled Indian Diet','Weight-Loss <span>Diet Plan</span>',
+    'Total ~1,200-1,400 kcal/day &bull; No sugar &bull; Skip or light dinner',
+    'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1200&q=80','','150px')
+  +'<div class="mgrid">'+mc+'</div>'
+  +'<div class="sh"><h2 style="color:var(--red)">&#x1F6AB; Foods to Avoid Completely</h2></div>'
+  +'<div class="fgrid">'+av+'</div>';
+}
+
+// ══════════════════════════════════════════════════════════════════════════
+// WORKOUT PLAN
+// ══════════════════════════════════════════════════════════════════════════
+function pgWorkout(){
+  var phases=[
+    {n:'01',t:'Phase 1 · Day 1-30',s:'Build the Base',c:'#ef4444',bg:'rgba(239,68,68,.07)',
+     img:'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=500&q=75',
+     str:'Squats 3×15 &bull; Wall push-ups 3×10 &bull; Lunges 3×10 each &bull; Glute bridges 3×15 &bull; Plank 3×20s &bull; Calf raises 3×20',
+     crd:'Jumping jacks 3×30 &bull; High knees 3×30s &bull; Mountain climbers 3×20 &bull; Spot jog 3×1min &bull; Burpees 3×8',
+     note:'&#x1F525; ~200 kcal/session &bull; Sunday: 45-min slow walk &bull; Focus: BUILD the habit'},
+    {n:'02',t:'Phase 2 · Day 31-60',s:'Accelerate',c:'#f97316',bg:'rgba(249,115,22,.07)',
+     img:'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=500&q=75',
+     str:'Full squats 4×20 &bull; Push-ups 4×12 &bull; Reverse lunges 4×12 &bull; Superman 4×15 &bull; Plank 4×40s &bull; Side plank 3×20s',
+     crd:'Burpees 4×10 &bull; Jump squats 4×15 &bull; High knees 4×45s &bull; Chair step-ups 4×15 &bull; Bicycle crunches 4×20',
+     note:'&#x1F525; ~250 kcal/session &bull; Sunday: 60-min brisk walk &bull; Focus: PUSH beyond comfort'},
+    {n:'03',t:'Phase 3 · Day 61-90',s:'Final Push',c:'#22c55e',bg:'rgba(34,197,94,.07)',
+     img:'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=500&q=75',
+     str:'Jump squats 4×20 &bull; Diamond push-ups 4×12 &bull; Bulgarian split squats 4×12 &bull; Plank variations 4×1min',
+     crd:'Burpees 5×12 &bull; Tuck jumps 4×10 &bull; Sprint in place 5×1min &bull; Jumping lunges 4×12',
+     note:'&#x1F525; ~300 kcal/session &bull; Sunday: 75-min power walk &bull; Focus: FINISH STRONG'},
+  ];
+  var pc='';
+  for(var i=0;i<phases.length;i++){
+    var p=phases[i];
+    pc+='<div class="phc" style="background:'+p.bg+'">'
+      +'<div style="padding:16px;background:'+p.c+'22;display:flex;gap:11px;align-items:flex-start">'
+      +'<img src="'+p.img+'" alt="" style="width:52px;height:52px;border-radius:9px;object-fit:cover" loading="lazy">'
+      +'<div><div style="font-family:'Cinzel',serif;font-size:.9rem;color:'+p.c+';font-weight:700">'+p.t+'</div>'
+      +'<div style="font-size:.72rem;color:rgba(255,255,255,.6);margin-top:2px;font-family:'Rajdhani'">'+p.s+'</div></div>'
+      +'</div>'
+      +'<div style="padding:0 16px 16px">'
+      +'<div style="font-family:'Rajdhani';font-weight:700;color:'+p.c+';font-size:.72rem;text-transform:uppercase;letter-spacing:1px;margin:11px 0 3px">Mon/Wed/Fri — Strength</div>'
+      +'<div style="font-size:.76rem;color:rgba(255,255,255,.82);line-height:1.65">'+p.str+'</div>'
+      +'<div style="font-family:'Rajdhani';font-weight:700;color:'+p.c+';font-size:.72rem;text-transform:uppercase;letter-spacing:1px;margin:9px 0 3px">Tue/Thu/Sat — Cardio/HIIT</div>'
+      +'<div style="font-size:.76rem;color:rgba(255,255,255,.82);line-height:1.65">'+p.crd+'</div>'
+      +'<div style="font-size:.73rem;color:var(--gold);margin-top:9px;padding-top:7px;border-top:1px solid rgba(255,255,255,.07)">'+p.note+'</div>'
+      +'</div></div>';
+  }
+  var sched=[
+    ['5:30 AM','Wake Up','500ml warm lemon water immediately'],
+    ['5:45 AM','Pre-Workout','5 almonds + 1 banana (or fasted walk)'],
+    ['6:00-7:00 AM','&#x1F6B6; Morning Walk 60 min','Brisk 6-7 km &bull; ~350-400 kcal &bull; 5min warm-up + 5min cool-down'],
+    ['7:00-7:45 AM','&#x1F3CB; Home Workout 45 min','Phase workout from below &bull; ~200-300 kcal burn'],
+    ['7:45 AM','Post-Workout Meal','2 idly OR oats + 1 glass buttermilk'],
+    ['7:00 PM','Evening Walk (Optional)','30-min light walk &bull; +150 kcal bonus burn'],
+    ['7:30 PM','Dinner','SKIP or fruits only (papaya / watermelon / apple)'],
+    ['10:30 PM','Sleep On Time','Poor sleep = fat storage hormones spike overnight'],
+  ];
+  var sc='';
+  for(var i=0;i<sched.length;i++){
+    var s=sched[i];
+    sc+='<div style="display:flex;gap:13px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.04)">'
+      +'<div style="min-width:86px;font-family:'Rajdhani';font-weight:700;color:var(--gold);font-size:.78rem;padding-top:1px">'+s[0]+'</div>'
+      +'<div><div style="font-family:'Rajdhani';font-weight:700;color:var(--txt);font-size:.86rem">'+s[1]+'</div>'
+      +'<div style="font-size:.76rem;color:var(--mut);margin-top:1px">'+s[2]+'</div></div>'
+      +'</div>';
+  }
+  return hero('90-Day Home Workout','Lose <span>20 KG</span> in 90 Days',
+    '86 kg &#x2192; 66 kg by 17-June-2026 &bull; No gym required &bull; ~600 kcal/day combined burn',
+    'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1400&q=80','','170px')
+  +'<div class="sh"><h2>Daily Schedule</h2></div>'
+  +'<div style="padding:13px 28px">'+sc+'</div>'
+  +'<div class="sh"><h2>3-Phase Workout Plan</h2></div>'
+  +'<div class="phg">'+pc+'</div>';
+}
+
+// ══════════════════════════════════════════════════════════════════════════
+// WEIGHT TRACKER
+// ══════════════════════════════════════════════════════════════════════════
+var WP=0; var WPER=30;
+function pgWeight(){
+  var total=Math.ceil(365/WPER);
+  var rows=WTGT.slice(WP*WPER,(WP+1)*WPER);
+  var tr='';
+  for(var i=0;i<rows.length;i++){
+    var r=rows[i]; var actual=DATA.weight[r.date]||'';
+    var diff=actual!==''?Math.round((parseFloat(actual)-r.target)*10)/10:'';
+    var ph=r.phase; var pb=ph===1?'bgr':ph===2?'bga':'bge';
+    var dc=diff>0?'var(--red)':diff<0?'var(--green)':'var(--mut)';
+    tr+='<tr>'
+      +'<td style="font-family:'Rajdhani';font-weight:600;white-space:nowrap;font-size:.78rem">'+r.date+'</td>'
+      +'<td style="color:var(--mut)">'+r.day+'</td>'
+      +'<td><span class="bdg '+pb+'">P'+ph+'</span></td>'
+      +'<td style="color:var(--blue)">'+r.target+'</td>'
+      +'<td><input class="inp winp" data-date="'+r.date+'" type="number" step="0.1" placeholder="—" style="width:72px;text-align:center" value="'+esc(actual)+'"></td>'
+      +'<td style="color:'+dc+'">'+( diff!=='' ? (diff>0?'+':'')+diff : '')+'</td>'
+      +'</tr>';
+  }
+  var pgBtns='';
+  for(var i=0;i<total;i++) pgBtns+='<button class="pgb'+(i===WP?' cur':'')+'" onclick="WP='+i+';goto('weight')">'+(i*WPER+1)+'-'+Math.min((i+1)*WPER,365)+'</button>';
+  return hero('3-Phase Journey','Weight <span>Tracker</span>',
+    'Phase 1: 86&#x2192;66 kg (90d) &bull; Phase 2: 66&#x2192;60 kg (90d) &bull; Phase 3: Maintain 60 kg',
+    'https://images.unsplash.com/photo-1534258936925-c58bed479fcb?w=1200&q=80','','150px')
+  +'<div class="chwrap"><div class="chbox">'
+  +'<div style="font-family:'Cinzel',serif;color:var(--gold);margin-bottom:14px;font-size:.9rem">Weight Journey — Weekly Overview</div>'
+  +'<canvas id="wcht" height="80"></canvas>'
+  +'</div></div>'
+  +'<div style="display:flex;gap:9px;padding:0 28px 12px;flex-wrap:wrap">'
+  +'<span class="bdg bgr">&#x1F534; Phase 1: 86&#x2192;66 kg</span>'
+  +'<span class="bdg bga">&#x1F7E0; Phase 2: 66&#x2192;60 kg</span>'
+  +'<span class="bdg bge">&#x1F7E2; Phase 3: Maintain 60 kg</span>'
+  +'</div>'
+  +'<div class="twrap"><table><thead><tr><th>Date</th><th>Day</th><th>Phase</th><th>Target kg</th><th>Actual kg</th><th>Diff</th></tr></thead><tbody>'+tr+'</tbody></table></div>'
+  +'<div class="pag"><button class="pgb" onclick="WP=Math.max(0,WP-1);goto('weight')" '+(WP===0?'disabled':'')+'>&#8249; Prev</button>'+pgBtns+'<button class="pgb" onclick="WP=Math.min('+(total-1)+',WP+1);goto('weight')" '+(WP>=total-1?'disabled':'')+'>Next &#8250;</button></div>';
+}
+
+function wireWeightEvt(){
+  var ctx=el('wcht');
+  if(ctx&&window.Chart){
+    var sample=WTGT.filter(function(_,i){return i%7===0;});
+    new Chart(ctx,{
+      type:'line',
+      data:{
+        labels:sample.map(function(d){return d.date.split('-').slice(0,2).join(' ');}),
+        datasets:[
+          {label:'Target',data:sample.map(function(d){return d.target;}),borderColor:'rgba(245,166,35,.45)',borderDash:[5,5],borderWidth:2,pointRadius:0,tension:.4},
+          {label:'Actual',data:sample.map(function(d){return DATA.weight[d.date]||d.target;}),borderColor:'#10b981',backgroundColor:'rgba(16,185,129,.08)',borderWidth:2,pointRadius:2,tension:.4,fill:true},
+        ]
+      },
+      options:{responsive:true,plugins:{legend:{labels:{color:'#e8eaf0',font:{size:11}}}},
+        scales:{x:{ticks:{color:'#8a9ab5',maxTicksLimit:8},grid:{color:'rgba(255,255,255,.04)'}},
+                y:{ticks:{color:'#8a9ab5'},grid:{color:'rgba(255,255,255,.04)'}}}}
+    });
+  }
+  qsa('.winp').forEach(function(elem){
+    elem.addEventListener('blur',function(){DATA.weight[this.dataset.date]=this.value;save();}.bind(elem));
+  });
+}
+
+// ══════════════════════════════════════════════════════════════════════════
+// MCA STUDY PLAN
+// ══════════════════════════════════════════════════════════════════════════
+function pgMCA(){
+  var subs=[
+    {code:'V24PCA101',n:'Programming Using Java',cr:4,pri:'HIGH',pd:'Mar 20 – Apr 19',hrs:'5 hrs/wk',
+     top:'OOP, Classes, Inheritance, Polymorphism, Interfaces, Exception Handling, Collections, I/O Streams, Threads',c:'var(--violet)'},
+    {code:'V24PCA102',n:'Operating System',cr:4,pri:'HIGH',pd:'Mar 20 – Apr 30',hrs:'4 hrs/wk',
+     top:'Process Management, CPU Scheduling (FCFS/SJF/RR), Deadlocks, Memory Management, Virtual Memory, File System',c:'var(--blue)'},
+    {code:'V24PCA103',n:'Database Technology',cr:4,pri:'HIGH',pd:'Mar 20 – Apr 25',hrs:'5 hrs/wk',
+     top:'ER Diagrams, Relational Model, SQL (DDL/DML/DCL), Normalization 1NF-BCNF, Transactions, ACID, Indexing',c:'var(--green)'},
+    {code:'V24PCA109',n:'Fundamentals of Generative AI &#x2B50;',cr:4,pri:'HIGH',pd:'Apr 1 – May 15',hrs:'5 hrs/wk',
+     top:'AI & ML basics, Neural Networks, Deep Learning, Transformers, LLMs (GPT/BERT), Prompt Engineering, GANs, Ethical AI',c:'var(--gold)'},
+    {code:'V24PCA107',n:'IT Infrastructure Management',cr:4,pri:'MED',pd:'Apr 15 – May 20',hrs:'3 hrs/wk',
+     top:'Cloud Computing (IaaS/PaaS/SaaS), Networking, Servers & Virtualization, ITIL, Cybersecurity, Disaster Recovery',c:'var(--amber)'},
+    {code:'V24PCA108',n:'Career Advancement - I',cr:3,pri:'LOW',pd:'Mar 20 – May 31',hrs:'2 hrs/wk',
+     top:'Resume building, LinkedIn optimization, Interview skills, Communication, Email writing, Career goals',c:'var(--red)'},
+  ];
+  var mc='';
+  for(var i=0;i<subs.length;i++){
+    var s=subs[i]; var pb=s.pri==='HIGH'?'bgr':s.pri==='MED'?'bga':'bge';
+    mc+='<div class="mcac">'
+      +'<div style="padding:15px;border-bottom:2px solid '+s.c.replace(')','')+',0.2);display:flex;gap:11px;align-items:flex-start">'
+      +'<div style="width:36px;height:36px;border-radius:9px;background:'+s.c.replace(')','')+',0.15);display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-weight:700;color:'+s.c+';font-size:.92rem;flex-shrink:0">'+(i+1)+'</div>'
+      +'<div><div style="font-family:'Rajdhani';font-size:.68rem;font-weight:700;letter-spacing:1px;color:'+s.c+';margin-bottom:2px">'+s.code+'</div>'
+      +'<div style="font-family:'Cinzel',serif;font-size:.87rem;color:var(--txt)">'+s.n+'</div></div>'
+      +'</div>'
+      +'<div style="padding:11px 15px;font-size:.76rem;color:var(--mut);line-height:1.65">'+s.top+'</div>'
+      +'<div style="padding:0 15px 13px;display:flex;gap:6px;flex-wrap:wrap">'
+      +'<span class="bdg '+pb+'">'+s.pri+'</span>'
+      +'<span class="bdg bgb">'+s.hrs+'</span>'
+      +'<span class="bdg bgv">'+s.cr+' Credits</span>'
+      +'<span style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:2px 8px;font-size:.68rem;color:var(--mut);font-family:'Rajdhani'">'+s.pd+'</span>'
+      +'</div></div>';
+  }
+  return hero('Online MCA &bull; Semester 1 &bull; Specialization: Generative AI','MCA <span>Study Plan</span>',
+    '6 subjects &bull; Study: 20-March to 31-May-2026 &bull; Exam: June 2026',
+    'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1200&q=80','','150px')
+  +'<div class="ibanner">'
+  +'<div style="font-family:'Cinzel',serif;color:var(--gold);margin-bottom:3px">&#x23F0; Exam Countdown</div>'
+  +'<div style="font-size:.82rem">Study window: <strong>20-March-2026 to 31-May-2026</strong> &nbsp;|&nbsp; Exam: <strong>June 2026</strong></div>'
+  +'</div>'
+  +'<div class="mcag">'+mc+'</div>';
+}
+
+// ══════════════════════════════════════════════════════════════════════════
+// BIBLE READING
+// ══════════════════════════════════════════════════════════════════════════
+var BP=0; var BPER=30;
+function pgBible(){
+  var total=Math.ceil(365/BPER); var today=todayStr();
+  var rows=BIBLE.slice(BP*BPER,(BP+1)*BPER);
+  var todayRow=null;
+  for(var i=0;i<BIBLE.length;i++){if(BIBLE[i].date===today){todayRow=BIBLE[i];break;}}
+  var tb='';
+  if(todayRow){
+    var bd=DATA.bible[todayRow.day]||{};
+    tb='<div class="ibanner">'
+      +'<div style="font-family:'Rajdhani';color:var(--gold);font-weight:700;margin-bottom:3px">&#x1F4D6; TODAY'S READING — '+todayRow.date+'</div>'
+      +'<div style="font-family:'Cinzel',serif;font-size:.92rem;margin-bottom:9px">'+todayRow.reading+'</div>'
+      +'<div style="display:flex;gap:11px;align-items:center;flex-wrap:wrap">'
+      +'<span style="font-size:.76rem;color:var(--mut)">Morning Prayer:</span>'
+      +'<div class="ck'+(bd.mp?' on':'')+'" data-day="'+todayRow.day+'" data-field="mp">&#10003;</div>'
+      +'<span style="font-size:.76rem;color:var(--mut);margin-left:6px">Evening Prayer:</span>'
+      +'<div class="ck'+(bd.ep?' on':'')+'" data-day="'+todayRow.day+'" data-field="ep">&#10003;</div>'
+      +'</div></div>';
+  }
+  var tr='';
+  for(var i=0;i<rows.length;i++){
+    var r=rows[i]; var bd=DATA.bible[r.day]||{}; var isT=(r.date===today);
+    var rc=r.testament==='OT'?'otr':r.testament==='NT'?'ntr':'mtr';
+    var tb2=r.testament==='OT'?'bg':r.testament==='NT'?'bgb':'bgv';
+    tr+='<tr class="'+rc+'" style="'+(isT?'background:rgba(245,166,35,.05)':'')+'">'
+      +'<td style="color:var(--gold);font-family:'Cinzel',serif;font-weight:700;font-size:.82rem">'+r.day+'</td>'
+      +'<td style="white-space:nowrap;font-size:.76rem;color:'+(isT?'var(--gold)':'var(--txt)')+'">'+r.date+'</td>'
+      +'<td style="font-size:.78rem">'+r.reading+'</td>'
+      +'<td><span class="bdg '+tb2+'">'+r.testament+'</span></td>'
+      +'<td style="font-size:.72rem;color:var(--mut)">'+r.books.join(', ')+'</td>'
+      +'<td class="cbw"><div class="ck'+(bd.mp?' on':'')+'" data-day="'+r.day+'" data-field="mp">&#10003;</div></td>'
+      +'<td class="cbw"><div class="ck'+(bd.ep?' on':'')+'" data-day="'+r.day+'" data-field="ep">&#10003;</div></td>'
+      +'<td><input class="inp bref" data-day="'+r.day+'" style="min-width:120px" placeholder="Key verse…" value="'+esc(bd.ref||'')+'"></td>'
+      +'</tr>';
+  }
+  var pgBtns='';
+  for(var i=0;i<total;i++) pgBtns+='<button class="pgb'+(i===BP?' cur':'')+'" onclick="BP='+i+';goto('bible')">'+(i*BPER+1)+'-'+Math.min((i+1)*BPER,365)+'</button>';
+  return hero('Complete Bible in One Year','<span>Bible</span> Reading Plan',
+    '1,189 chapters &bull; 66 books &bull; 3-4 chapters/day &bull; Genesis to Revelation',
+    'https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1200&q=80','','150px')
+  +tb
+  +'<div style="display:flex;gap:9px;padding:0 28px 7px;flex-wrap:wrap;align-items:center">'
+  +'<div style="width:10px;height:10px;background:rgba(245,158,11,.45);border-radius:2px"></div><span style="font-size:.72rem;color:var(--mut)">Old Testament</span>'
+  +'<div style="width:10px;height:10px;background:rgba(59,130,246,.45);border-radius:2px;margin-left:8px"></div><span style="font-size:.72rem;color:var(--mut)">New Testament</span>'
+  +'<div style="width:10px;height:10px;background:rgba(139,92,246,.45);border-radius:2px;margin-left:8px"></div><span style="font-size:.72rem;color:var(--mut)">OT+NT</span>'
+  +'</div>'
+  +'<div class="twrap"><table><thead><tr><th>Day</th><th>Date</th><th>Reading</th><th>Test.</th><th>Books</th><th>Morn &#x2713;</th><th>Eve &#x2713;</th><th>Reflection</th></tr></thead><tbody>'+tr+'</tbody></table></div>'
+  +'<div class="pag"><button class="pgb" onclick="BP=Math.max(0,BP-1);goto('bible')" '+(BP===0?'disabled':'')+'>&#8249;</button>'+pgBtns+'<button class="pgb" onclick="BP=Math.min('+(total-1)+',BP+1);goto('bible')" '+(BP>=total-1?'disabled':'')+'>&#8250;</button>'
+  +'<button class="pgb" onclick="BP=Math.floor(('+(getDayNum()-1)+')/'+BPER+');goto('bible')" style="margin-left:auto;background:var(--gold2);color:#000">&#128205; Today</button></div>';
+}
+
+function wireBibleEvt(){
+  qsa('.ck[data-day]').forEach(function(elem){
+    elem.addEventListener('click',function(){
+      var day=parseInt(this.dataset.day); var field=this.dataset.field;
+      if(!DATA.bible[day]) DATA.bible[day]={};
+      DATA.bible[day][field]=!DATA.bible[day][field];
+      save(); this.classList.toggle('on');
+    }.bind(elem));
+  });
+  qsa('.bref').forEach(function(elem){
+    elem.addEventListener('blur',function(){
+      var day=parseInt(this.dataset.day);
+      if(!DATA.bible[day]) DATA.bible[day]={};
+      DATA.bible[day].ref=this.value; save();
+    }.bind(elem));
+  });
+}
+
+// ══════════════════════════════════════════════════════════════════════════
+// HEALTHY MIND
+// ══════════════════════════════════════════════════════════════════════════
+function pgHM(){
+  var triggers=[
+    {t:'Being alone at home',r:'HIGH',c:'var(--red)',a1:'Go for a walk outside immediately',a2:'Cold water face wash + 20 push-ups',root:'Plan activities for alone time — never be unoccupied'},
+    {t:'Late night mobile use',r:'HIGH',c:'var(--red)',a1:'Phone on charger in another room by 10 PM',a2:'Read Bible or journal 15 min',root:'Create a screen-free bedtime routine from today'},
+    {t:'Boredom / idle mind',r:'MED',c:'var(--amber)',a1:'Start a productive task immediately',a2:'Call a family member or friend',root:'Fill every hour with purpose — empty time is dangerous'},
+    {t:'Stress / work pressure',r:'MED',c:'var(--amber)',a1:'10-min walk + deep breathing',a2:'Write in journal + pray',root:'Learn stress management techniques — stress is a key trigger'},
+    {t:'Social media scrolling',r:'HIGH',c:'var(--red)',a1:'Close app immediately, set a 30-min daily timer',a2:'Do 50 squats or push-ups instead',root:'Remove triggering apps from your phone home screen'},
+    {t:'Night urge before sleep',r:'HIGH',c:'var(--red)',a1:'Pray immediately — keep light on if needed',a2:'Read one Bible chapter + breathe deeply',root:'Sleep by 10:30 PM — tired body = fewer urges'},
+  ];
+  var tc='';
+  for(var i=0;i<triggers.length;i++){
+    var t=triggers[i]; var rb=t.r==='HIGH'?'bgr':'bga';
+    tc+='<div class="trc">'
+      +'<div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;flex-wrap:wrap">'
+      +'<span style="font-family:'Rajdhani';font-weight:700;color:var(--txt);font-size:.9rem">'+t.t+'</span>'
+      +'<span class="bdg '+rb+'">'+t.r+'</span></div>'
+      +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'
+      +'<div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:9px;font-size:.76rem;color:var(--mut)">'
+      +'<strong style="display:block;color:var(--txt);margin-bottom:2px;font-family:'Rajdhani';font-size:.74rem">&#x26A1; Immediate</strong>'+t.a1+'</div>'
+      +'<div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:9px;font-size:.76rem;color:var(--mut)">'
+      +'<strong style="display:block;color:var(--txt);margin-bottom:2px;font-family:'Rajdhani';font-size:.74rem">&#x1F504; Backup</strong>'+t.a2+'</div>'
+      +'</div>'
+      +'<div style="margin-top:7px;font-size:.73rem;color:var(--mut);padding-top:7px;border-top:1px solid rgba(255,255,255,.05)">'
+      +'<strong style="color:var(--gold)">Root Fix: </strong>'+t.root+'</div></div>';
+  }
+  var bens=[
+    {d:'Day 1-7',ph:'Foundation',e:'Urges peak then reduce — stay the course',ch:'Restlessness, mood swings',c:'var(--red)'},
+    {d:'Day 8-30',ph:'Clarity Begins',e:'More energy, better focus, improved mood',ch:'Occasional urges',c:'var(--amber)'},
+    {d:'Day 31-90',ph:'Transformation',e:'Confidence up, better social interaction',ch:'Less frequent urges',c:'var(--blue)'},
+    {d:'Day 91-180',ph:'New Normal',e:'Deep focus, emotional stability, high motivation',ch:'Rare urges',c:'var(--green)'},
+    {d:'Day 181-365',ph:'Mastery Mode',e:'Peak performance, self-respect, discipline mastery',ch:'Almost none',c:'var(--gold)'},
+  ];
+  var bn='';
+  for(var i=0;i<bens.length;i++){
+    var b=bens[i];
+    bn+='<div style="display:flex;gap:13px;padding:12px;background:var(--card);border:1px solid '+b.c.replace(')','')+',0.25);border-left:3px solid '+b.c+';border-radius:10px;margin-bottom:10px">'
+      +'<div style="min-width:82px;font-family:'Cinzel',serif;color:'+b.c+';font-size:.8rem;font-weight:700;padding-top:1px">'+b.d+'</div>'
+      +'<div><div style="font-family:'Rajdhani';font-weight:700;color:var(--txt);font-size:.86rem;margin-bottom:3px">'+b.ph+'</div>'
+      +'<div style="font-size:.78rem;color:var(--mut)">'+b.e+'</div>'
+      +'<div style="font-size:.72rem;color:var(--mut);margin-top:3px;font-style:italic">Challenge: '+b.ch+'</div>'
+      +'</div></div>';
+  }
+  return hero('Mental Discipline System','Healthy <span>Mind</span> System',
+    '"Every time you resist, you build the man you want to become."',
+    'https://images.unsplash.com/photo-1545389336-cf090694435e?w=1200&q=80','','150px')
+  +'<div class="sh"><h2>Trigger &#x2192; Response Protocol</h2></div>'
+  +'<div style="padding:13px 28px">'+tc+'</div>'
+  +'<div class="sh"><h2>Benefits Timeline</h2></div>'
+  +'<div style="padding:13px 28px">'+bn+'</div>';
+}
+
+// ══════════════════════════════════════════════════════════════════════════
+// HAIR RESTORATION
+// ══════════════════════════════════════════════════════════════════════════
+function pgHair(){
+  var steps=[
+    {n:1,t:'When to Apply',b:'Every Wednesday & Saturday evening — before bath. Twice weekly is optimal for genetic DHT management and body heat reduction.'},
+    {n:2,t:'Warm the Oil',b:'Heat groundnut oil to lukewarm (NOT hot). Add 5-6 fresh curry leaves while warming. Lukewarm oil penetrates follicles 3x deeper than cold oil.'},
+    {n:3,t:'Massage Technique (15-20 min)',b:'Section your hair. Apply oil directly to SCALP (not just hair). Use circular fingertip motion — firm but gentle. Focus EXTRA time on back of head (your thinning area). Finish: tap scalp lightly 2 min to stimulate dormant follicles.'},
+    {n:4,t:'Leave Duration',b:'Minimum 2 hours. Best result: leave overnight with soft cloth/towel. Your body repairs itself at night — oil treatment works synergistically.'},
+    {n:5,t:'Wash Off Method',b:'Use Shikakai powder paste OR Reetha (soapnut) powder. Mix with water to paste, apply 5 min, rinse. NEVER use SLS shampoo — it strips natural oils.'},
+    {n:6,t:'Power Oil Blend',b:'Mix into groundnut oil: Coconut oil 50% + Castor oil 10% + Bhringraj oil 10% + Neem oil 5%. Castor = ricinoleic acid (proven hair regrowth). Bhringraj = Ayurvedic DHT inhibitor.'},
+  ];
+  var os='';
+  for(var i=0;i<steps.length;i++){
+    var s=steps[i];
+    os+='<div class="oils">'
+      +'<div class="oiln">'+s.n+'</div>'
+      +'<div><div style="font-family:'Rajdhani';font-weight:700;color:var(--gold);margin-bottom:2px">'+s.t+'</div>'
+      +'<div style="font-size:.78rem;color:var(--mut);line-height:1.6">'+s.b+'</div></div></div>';
+  }
+  var foods=[
+    {e:'&#x1F95C;',n:'Groundnuts Daily',w:'Small handful every day',y:'Biotin + Vit E — strengthens hair shaft, reduces breakage'},
+    {e:'&#x1F33F;',n:'Curry Leaves',w:'10 raw leaves every morning OR daily in cooking',y:'Beta-carotene + Iron — rebuilds follicles, fights DHT'},
+    {e:'&#x1FAD8;',n:'Sprouted Moong/Chana',w:'Daily at breakfast',y:'Protein + Iron + Zinc — best plant protein for hair growth'},
+    {e:'&#x1F330;',n:'Sesame Seeds (Til)',w:'1 tbsp daily added to food',y:'Calcium + Iron + Zinc + Omega-6 — feeds follicles minerals directly'},
+    {e:'&#x1F343;',n:'Amla (Gooseberry)',w:'2-3 raw daily OR 50ml fresh juice',y:'Highest Vit C source — inhibits DHT enzyme (5-alpha reductase)'},
+    {e:'&#x1F33E;',n:'Fenugreek (Methi)',w:'Soak overnight, eat 1 tsp every morning',y:'Lecithin strengthens hair shaft, nicotinic acid improves scalp blood flow'},
+    {e:'&#x1F96C;',n:'Spinach/Palak',w:'3-4 times per week in cooking',y:'Iron + Folate — iron deficiency is the #1 hidden cause of hair loss in young men'},
+    {e:'&#x1F9C5;',n:'Onion Juice (applied)',w:'Apply to scalp 2-3x per week, leave 30 min',y:'Sulfur stimulates collagen in follicles — studies show 74% regrowth rate'},
+    {e:'&#x1F965;',n:'Tender Coconut Water',w:'Daily if possible',y:'Cytokinins prevent follicle miniaturization — the DHT damage mechanism'},
+    {e:'&#x1F4A7;',n:'3 Liters Water',w:'Every single day — already in your plan &#x2705;',y:'Scalp dehydration accelerates hair fall — water is the simplest treatment'},
+  ];
+  var fg='';
+  for(var i=0;i<foods.length;i++){
+    var f=foods[i];
+    fg+='<div class="fc">'
+      +'<div style="font-size:1.5rem;margin-bottom:6px">'+f.e+'</div>'
+      +'<div style="font-family:'Rajdhani';font-weight:700;color:var(--gold);font-size:.85rem;margin-bottom:2px">'+f.n+'</div>'
+      +'<div style="font-size:.7rem;color:var(--green);margin-bottom:5px">'+f.w+'</div>'
+      +'<div style="font-size:.73rem;color:var(--mut);line-height:1.5">'+f.y+'</div>'
+      +'</div>';
+  }
+  var wk=[
+    {d:'MON',a:'Eat: Curry leaves + amla<br>Scalp: Rest day',sp:false},
+    {d:'TUE',a:'Apply: Onion juice 30 min<br>Eat: Sesame seeds',sp:false},
+    {d:'WED',a:'&#x1F95C; OIL BATH #1<br>Warm oil + curry leaves<br>Shikakai wash<br>Rice water rinse',sp:true},
+    {d:'THU',a:'Eat: Fenugreek seeds<br>Dry scalp massage 5 min',sp:false},
+    {d:'FRI',a:'Eat: Amla + sprouted moong<br>Rest day',sp:false},
+    {d:'SAT',a:'&#x1F95C; OIL BATH #2<br>Oil blend overnight<br>Reetha wash<br>Rice water rinse',sp:true},
+    {d:'SUN',a:'Scalp rest day<br>Take monthly photo<br>Eat hair foods',sp:false},
+  ];
+  var hw='';
+  for(var i=0;i<wk.length;i++){
+    var w=wk[i];
+    hw+='<div class="hwd'+(w.sp?' sp':'')+'">'
+      +'<div style="font-family:'Cinzel',serif;font-size:.75rem;color:var(--gold);margin-bottom:6px">'+w.d+'</div>'
+      +'<div style="font-size:.68rem;color:var(--mut);line-height:1.55">'+w.a+'</div></div>';
+  }
+  return hero('100% Natural &#x00B7; No Chemicals &#x00B7; No Minoxidil','Hair <span>Restoration</span> Plan',
+    'Groundnut oil baths &#x00B7; Natural foods &#x00B7; Ayurvedic approach for genetic hair loss',
+    'https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?w=1200&q=80','','150px')
+  +'<div style="padding:13px 28px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px">'
+  +'<div style="background:var(--card);border:1px solid rgba(239,68,68,.25);border-left:3px solid var(--red);border-radius:10px;padding:12px;display:flex;gap:10px">'
+  +'<i class="fas fa-dna" style="color:var(--red);font-size:.95rem;padding-top:2px;flex-shrink:0"></i>'
+  +'<div><div style="font-family:'Rajdhani';font-weight:700;color:var(--red);margin-bottom:2px">Genetic DHT (Father & Mother side)</div>'
+  +'<div style="font-size:.76rem;color:var(--mut)">Manage with oil massage, Bhringraj & amla — genetics can be significantly slowed down naturally</div></div></div>'
+  +'<div style="background:var(--card);border:1px solid rgba(245,158,11,.25);border-left:3px solid var(--amber);border-radius:10px;padding:12px;display:flex;gap:10px">'
+  +'<i class="fas fa-fire" style="color:var(--amber);font-size:.95rem;padding-top:2px;flex-shrink:0"></i>'
+  +'<div><div style="font-family:'Rajdhani';font-weight:700;color:var(--amber);margin-bottom:2px">Excess Body Heat (Your Key Issue)</div>'
+  +'<div style="font-size:.76rem;color:var(--mut)">Groundnut oil bath twice weekly cools scalp heat — your own plan is PERFECT &#x2705;</div></div></div>'
+  +'<div style="background:var(--card);border:1px solid rgba(16,185,129,.25);border-left:3px solid var(--green);border-radius:10px;padding:12px;display:flex;gap:10px">'
+  +'<i class="fas fa-leaf" style="color:var(--green);font-size:.95rem;padding-top:2px;flex-shrink:0"></i>'
+  +'<div><div style="font-family:'Rajdhani';font-weight:700;color:var(--green);margin-bottom:2px">Nutrition & Scalp Circulation</div>'
+  +'<div style="font-size:.76rem;color:var(--mut)">Oil massage increases scalp blood flow 40-50%. Curry leaves + amla = direct follicle nutrition</div></div></div>'
+  +'</div>'
+  +'<div class="sh"><h2>&#x1F95C; Groundnut Oil Bath — Step by Step</h2><span class="bdg bg">Wed & Sat &#x00B7; Twice Weekly</span></div>'
+  +'<div class="oilw">'+os+'</div>'
+  +'<div class="sh"><h2>Natural Foods for Hair Growth</h2></div>'
+  +'<div class="fgrid">'+fg+'</div>'
+  +'<div class="sh"><h2>Weekly Hair Care Schedule</h2></div>'
+  +'<div class="hwk">'+hw+'</div>';
+}
+
+// ══════════════════════════════════════════════════════════════════════════
+// WEEKLY REVIEW
+// ══════════════════════════════════════════════════════════════════════════
+var WKPG=0; var WKPER=13;
+function pgWeekly(){
+  var total=Math.ceil(52/WKPER);
+  var weeks=[];
+  for(var i=0;i<52;i++){
+    var s=new Date('2026-03-20'); s.setDate(s.getDate()+i*7);
+    var e=new Date(s); e.setDate(e.getDate()+6);
+    weeks.push({w:i+1,
+      s:s.toLocaleDateString('en-GB',{day:'2-digit',month:'short'}),
+      e:e.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'2-digit'})});
+  }
+  var slice=weeks.slice(WKPG*WKPER,(WKPG+1)*WKPER);
+  var tr='';
+  for(var i=0;i<slice.length;i++){
+    var r=slice[i]; var d=DATA.weekly[r.w]||{};
+    var sc=parseFloat(d.score)||0;
+    var scC=sc>=8?'var(--green)':sc>=5?'var(--amber)':'var(--red)';
+    tr+='<tr>'
+      +'<td style="font-family:'Cinzel',serif;color:var(--gold);font-weight:700">W'+r.w+'</td>'
+      +'<td style="font-size:.76rem;white-space:nowrap">'+r.s+' – '+r.e+'</td>'
+      +'<td><input class="inp wksc" data-wk="'+r.w+'" type="number" min="0" max="10" step="0.5" style="width:56px;text-align:center;color:'+scC+'" placeholder="—" value="'+esc(d.score||'')+'"></td>'
+      +'<td><input class="inp wkwt" data-wk="'+r.w+'" style="width:82px" placeholder="e.g. -1.2kg" value="'+esc(d.wt||'')+'"></td>'
+      +'<td><input class="inp wkwin" data-wk="'+r.w+'" style="min-width:105px" placeholder="Win…" value="'+esc(d.win||'')+'"></td>'
+      +'<td><input class="inp wkfail" data-wk="'+r.w+'" style="min-width:105px" placeholder="Fail…" value="'+esc(d.fail||'')+'"></td>'
+      +'<td><input class="inp wkfix" data-wk="'+r.w+'" style="min-width:115px" placeholder="Fix…" value="'+esc(d.fix||'')+'"></td>'
+      +'</tr>';
+  }
+  var pgBtns='';
+  for(var i=0;i<total;i++) pgBtns+='<button class="pgb'+(i===WKPG?' cur':'')+'" onclick="WKPG='+i+';goto('weekly')">'+(i*WKPER+1)+'-'+Math.min((i+1)*WKPER,52)+'</button>';
+  return hero('Every Sunday','Weekly <span>Review</span>','',
+    'https://images.unsplash.com/photo-1606761568499-6d2451b23c66?w=1200&q=80','','140px')
+  +'<div class="twrap"><table><thead><tr><th>Week</th><th>Dates</th><th>Score /10</th><th>Wt Change</th><th>Key Win</th><th>Key Fail</th><th>Fix Next Week</th></tr></thead><tbody>'+tr+'</tbody></table></div>'
+  +'<div class="pag"><button class="pgb" onclick="WKPG=Math.max(0,WKPG-1);goto('weekly')" '+(WKPG===0?'disabled':'')+'>&#8249; Prev</button>'+pgBtns+'<button class="pgb" onclick="WKPG=Math.min('+(total-1)+',WKPG+1);goto('weekly')" '+(WKPG>=total-1?'disabled':'')+'>Next &#8250;</button></div>';
+}
+
+function wireWeeklyEvt(){
+  function wire(sel,field){
+    qsa(sel).forEach(function(elem){
+      elem.addEventListener('blur',function(){
+        var w=parseInt(this.dataset.wk);
+        if(!DATA.weekly[w]) DATA.weekly[w]={};
+        DATA.weekly[w][field]=this.value; save();
+      }.bind(elem));
+    });
+  }
+  wire('.wksc','score'); wire('.wkwt','wt'); wire('.wkwin','win'); wire('.wkfail','fail'); wire('.wkfix','fix');
+}
+
+// ══════════════════════════════════════════════════════════════════════════
+// SPIRITUAL TRACKER
+// ══════════════════════════════════════════════════════════════════════════
+var SP=0; var SPER=20;
+function pgSpiritual(){
+  var total=Math.ceil(365/SPER); var today=todayStr();
+  var rows=BIBLE.slice(SP*SPER,(SP+1)*SPER);
+  var tr='';
+  for(var i=0;i<rows.length;i++){
+    var r=rows[i]; var bd=DATA.bible[r.day]||{}; var isT=(r.date===today);
+    var rc=r.testament==='OT'?'otr':r.testament==='NT'?'ntr':'mtr';
+    var tb=r.testament==='OT'?'bg':r.testament==='NT'?'bgb':'bgv';
+    tr+='<tr class="'+rc+'" style="'+(isT?'background:rgba(245,166,35,.05)':'')+'">'
+      +'<td style="color:var(--gold);font-family:'Cinzel',serif;font-weight:700;font-size:.8rem">'+r.day+'</td>'
+      +'<td style="white-space:nowrap;font-size:.75rem;color:'+(isT?'var(--gold)':'var(--txt)')+'">'+r.date+'</td>'
+      +'<td style="font-size:.76rem">'+r.reading+'</td>'
+      +'<td><span class="bdg '+tb+'">'+r.testament+'</span></td>'
+      +'<td class="cbw"><div class="ck'+(bd.mp?' on':'')+'" data-day="'+r.day+'" data-field="mp">&#10003;</div></td>'
+      +'<td class="cbw"><div class="ck'+(bd.ep?' on':'')+'" data-day="'+r.day+'" data-field="ep">&#10003;</div></td>'
+      +'<td class="cbw"><div class="ck'+(bd.choir?' on':'')+'" data-day="'+r.day+'" data-field="choir">&#10003;</div></td>'
+      +'<td><input class="inp bref" data-day="'+r.day+'" style="min-width:140px" placeholder="Today's verse…" value="'+esc(bd.ref||'')+'"></td>'
+      +'</tr>';
+  }
+  var pgBtns='';
+  for(var i=0;i<total;i++) pgBtns+='<button class="pgb'+(i===SP?' cur':'')+'" onclick="SP='+i+';goto('spiritual')">'+(i*SPER+1)+'-'+Math.min((i+1)*SPER,365)+'</button>';
+  return hero('Faith Fuels Discipline','Spiritual <span>Tracker</span>',
+    '"I can do all things through Christ who strengthens me." — Philippians 4:13',
+    'https://images.unsplash.com/photo-1518021964703-4b2030f03085?w=1200&q=80','','150px')
+  +'<div class="twrap"><table><thead><tr><th>Day</th><th>Date</th><th>Bible Reading</th><th>Test.</th><th>Morn Prayer &#x2713;</th><th>Eve Prayer &#x2713;</th><th>Choir &#x2713;</th><th>Key Verse</th></tr></thead><tbody>'+tr+'</tbody></table></div>'
+  +'<div class="pag"><button class="pgb" onclick="SP=Math.max(0,SP-1);goto('spiritual')" '+(SP===0?'disabled':'')+'>&#8249;</button>'+pgBtns+'<button class="pgb" onclick="SP=Math.min('+(total-1)+',SP+1);goto('spiritual')" '+(SP>=total-1?'disabled':'')+'>&#8250;</button>'
+  +'<button class="pgb" onclick="SP=Math.floor(('+(getDayNum()-1)+')/'+SPER+');goto('spiritual')" style="margin-left:auto;background:var(--gold2);color:#000">&#128205; Today</button></div>';
+}
+
+// ══════════════════════════════════════════════════════════════════════════
+// MOTIVATION BOARD
+// ══════════════════════════════════════════════════════════════════════════
+function pgMotivation(){
+  var whys=[
+    '&#x1F4BC; Become a QA Automation Engineer and switch to a high-paying job',
+    '&#x2696;&#xFE0F; Lose 20 kg and become physically fit and healthy for life',
+    '&#x1F393; Complete MCA degree with strong academic credentials',
+    '&#x1F4AA; Build unbreakable mental strength and healthy mind discipline',
+    '&#x1F4D6; Honor God with daily Bible reading and consistent prayer',
+    '&#x1F468;&#x200D;&#x1F469;&#x200D;&#x1F467; Be a role model — someone my future family will be proud of',
+    '&#x1F525; Break free from laziness, distraction, and mediocrity FOREVER',
+    '&#x1F3C6; I am doing this for MYSELF — no one else — my identity is discipline',
+  ];
+  var wh='';
+  for(var i=0;i<whys.length;i++) wh+='<div style="background:var(--card);border:1px solid rgba(245,166,35,.2);border-left:3px solid var(--gold);border-radius:9px;padding:12px 14px;font-family:'Rajdhani';font-weight:700;font-size:.86rem;color:var(--txt)">'+whys[i]+'</div>';
+  var quotes=[
+    {q:"Discipline is choosing between what you want now and what you want most.",a:"Abraham Lincoln"},
+    {q:"The secret of your future is hidden in your daily routine.",a:"Mike Murdock"},
+    {q:"Success is nothing more than a few simple disciplines practiced every day.",a:"Jim Rohn"},
+    {q:"It does not matter how slowly you go as long as you do not stop.",a:"Confucius"},
+    {q:"Your body can stand almost anything. It's your mind that you have to convince.",a:"Unknown"},
+    {q:"The only person you are destined to become is the person you decide to be.",a:"Ralph Waldo Emerson"},
+    {q:"Wake up with determination. Go to bed with satisfaction.",a:"Unknown"},
+    {q:"What you do today can improve all your tomorrows.",a:"Ralph Marston"},
+    {q:"I can do all things through Christ who strengthens me.",a:"Philippians 4:13"},
+    {q:"Champions are made from something deep inside them — a desire, a dream, a vision.",a:"Muhammad Ali"},
+  ];
+  var qc='';
+  for(var i=0;i<quotes.length;i++){
+    var q=quotes[i];
+    qc+='<div class="qc">'
+      +'<div style="font-size:.9rem;line-height:1.7;color:var(--txt);font-style:italic;position:relative;z-index:1">'+esc(q.q)+'</div>'
+      +'<div style="margin-top:10px;font-family:'Rajdhani';font-size:.76rem;color:var(--gold);letter-spacing:1px">— '+esc(q.a)+'</div>'
+      +'</div>';
+  }
+  return hero('Read This Every Morning','Your <span>WHY</span>','',
+    'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=1400&q=80','','200px')
+  +'<div style="padding:16px 28px"><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px">'+wh+'</div></div>'
+  +'<div class="divg"></div>'
+  +'<div class="sh"><h2>Power Quotes</h2></div>'
+  +'<div class="qgrid">'+qc+'</div>'
+  +'<div style="height:20px"></div>';
+}
+
+// ══════════════════════════════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════════════════════════════
+// Particles
+(function(){
+  var c=el('ptcl');
+  for(var i=0;i<14;i++){
+    var p=document.createElement('div');
+    p.className='pt';
+    var sz=Math.random()*3+1.5;
+    p.style.cssText='width:'+sz+'px;height:'+sz+'px;left:'+Math.random()*100+'%;'
+      +'background:hsl('+(32+Math.random()*28)+','+(52+Math.random()*28)+'%,'+(46+Math.random()*18)+'%);'
+      +'animation-duration:'+(10+Math.random()*14)+'s;animation-delay:'+(Math.random()*14)+'s';
+    c.appendChild(p);
+  }
+})();
+
+// Start app
+window.addEventListener('DOMContentLoaded',function(){
+  goto('dashboard');
+});
+</script>
+</body>
+</html>
